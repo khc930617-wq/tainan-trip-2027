@@ -1,0 +1,2052 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>台南・高雄五天四夜家庭旅遊（v9｜雙日期模式・路線時間膠囊版）</title>
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --surface: #FFFFFF;
+    --surface-soft: #F3EEE5;
+    --ink: #23201D;
+    --ink-muted: #6A6258;
+    --line: #E3DACB;
+    --accent: #B84A39;       /* 府城磚紅 / 開車 */
+    --accent-soft: #F6E5E1;
+    --accent-text: #8A2E20;
+    --teal: #2B626B;         /* 安平港青 / 步行 */
+    --teal-soft: #E3EEF0;
+    --teal-text: #1B4A52;
+    --taxi: #6D4C91;         /* 紫褐 / 計程車 */
+    --taxi-soft: #EFE8F6;
+    --taxi-text: #4B3168;
+    --gold: #B07E2C;         /* 溫潤金褐 / 提醒 */
+    --gold-soft: #F7EFE0;
+    --gold-text: #6E4B10;
+    --radius: 14px;
+    --shadow: 0 2px 12px rgba(35,32,29,0.06);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  body {
+    background-image:
+      radial-gradient(rgba(184,74,57,0.03) 1px, transparent 0),
+      radial-gradient(rgba(43,98,107,0.025) 1px, transparent 0);
+    background-size: 28px 28px;
+    background-position: 0 0, 14px 14px;
+  }
+  a { color: var(--teal); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* 頂部 Sticky 導覽列 */
+  .topbar {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(250,247,242,0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 16px;
+  }
+  .topbar-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: space-between;
+  }
+  .brand { display: flex; flex-direction: column; }
+  .brand h1 { margin: 0; font-size: 16px; letter-spacing: 0.4px; color: var(--ink); }
+  .brand span { font-size: 11.5px; color: var(--ink-muted); }
+
+  /* 日期模式切換器 */
+  .mode-switcher {
+    display: inline-flex; background: var(--surface-soft); border: 1px solid var(--line);
+    padding: 3px; border-radius: 999px; gap: 3px;
+  }
+  .mode-btn {
+    border: 0; background: transparent; color: var(--ink-muted);
+    padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    cursor: pointer; font-family: inherit; transition: all 0.16s ease; white-space: nowrap;
+  }
+  .mode-btn.active {
+    background: var(--accent); color: #FFF; box-shadow: 0 2px 6px rgba(184,74,57,0.28);
+  }
+  .mode-btn.weekday.active {
+    background: var(--teal); box-shadow: 0 2px 6px rgba(43,98,107,0.28);
+  }
+
+  .actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .btn {
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    cursor: pointer; font-family: inherit; transition: all 0.15s ease;
+    display: inline-flex; align-items: center; gap: 4px; text-decoration: none !important;
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--surface-soft); border-color: #CFC3AF; }
+  .btn-primary { background: var(--accent); color: #FFF; border-color: var(--accent); }
+  .btn-primary:hover { background: #9F3E2F; }
+  .btn-teal { background: var(--teal); color: #FFF; border-color: var(--teal); }
+  .btn-teal:hover { background: #224F56; }
+  .btn-gold { background: var(--gold); color: #FFF; border-color: var(--gold); }
+  .btn-gold:hover { background: #966A22; }
+  .btn-sm { padding: 4px 10px; font-size: 11.5px; }
+
+  .tabs {
+    max-width: 1280px; margin: 8px auto 0;
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto; border: 1px solid transparent; background: transparent;
+    padding: 6px 14px; border-radius: 999px; font-size: 13px; color: var(--ink-muted);
+    cursor: pointer; font-family: inherit; font-weight: 600; transition: all 0.15s ease;
+  }
+  .tab:hover { background: var(--surface-soft); color: var(--ink); }
+  .tab.active { background: var(--ink); color: #FFF; }
+
+  /* 主容器 */
+  .container { max-width: 1280px; margin: 0 auto; padding: 18px 16px 68px; }
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.2s ease-out; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* 總覽頁 */
+  .hero {
+    background: linear-gradient(135deg, #2B626B 0%, #1F434B 100%);
+    color: #FFF; border-radius: 18px; padding: 24px 26px; margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .hero.weekday-theme {
+    background: linear-gradient(135deg, #7C5A2B 0%, #573E1C 100%);
+  }
+  .hero h2 { margin: 0 0 6px; font-size: 24px; letter-spacing: 0.4px; }
+  .hero p { margin: 0; font-size: 14px; opacity: 0.92; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .chip {
+    background: rgba(255,255,255,0.16); padding: 4px 12px; border-radius: 999px;
+    font-size: 12px; backdrop-filter: blur(4px);
+  }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .card h3 { margin: 0 0 10px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+
+  .alert-box {
+    border-left: 4px solid var(--gold); background: var(--gold-soft); color: var(--gold-text);
+    padding: 11px 15px; border-radius: 8px; font-size: 13px; margin-bottom: 14px;
+  }
+  .alert-box.red {
+    border-left-color: var(--accent); background: var(--accent-soft); color: var(--accent-text);
+  }
+  .alert-box.teal {
+    border-left-color: var(--teal); background: var(--teal-soft); color: var(--teal-text);
+  }
+
+  .table-wrap { overflow-x: auto; }
+  table.overview {
+    width: 100%; border-collapse: collapse; font-size: 13px; min-width: 780px;
+  }
+  table.overview th, table.overview td {
+    border: 1px solid var(--line); padding: 10px; text-align: left; vertical-align: top;
+  }
+  table.overview th { background: var(--surface-soft); font-weight: 700; white-space: nowrap; }
+  .day-jump { color: var(--accent); font-weight: 700; cursor: pointer; text-decoration: underline; }
+  .muted { color: var(--ink-muted); font-size: 12px; }
+
+  .status-dot {
+    display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px;
+    margin-left: 4px; vertical-align: middle;
+  }
+  .sd-ok { background: #E3F0E5; color: #245C2F; }
+  .sd-warn { background: var(--gold-soft); color: var(--gold-text); }
+  .sd-red { background: var(--accent-soft); color: var(--accent-text); }
+
+  /* 交通總計徽章 */
+  .total-badge {
+    display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    background: var(--surface-soft); border: 1px solid var(--line);
+    border-radius: 999px; padding: 3px 10px; font-size: 11.5px; font-weight: 700; color: var(--ink);
+  }
+  .tb-drive { color: var(--accent-text); }
+  .tb-walk { color: var(--teal-text); }
+  .tb-taxi { color: var(--taxi-text); }
+
+  /* 每日標題與雙欄排版 */
+  .day-header {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 16px 20px; margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .day-header-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .day-title { margin: 0; font-size: 21px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .day-badge {
+    background: var(--accent); color: #FFF; font-size: 12px; padding: 3px 10px;
+    border-radius: 999px; font-weight: 700;
+  }
+  .day-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; font-size: 13px; color: var(--ink-muted); align-items: center; }
+  .route-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+  .day-grid {
+    display: grid; grid-template-columns: minmax(340px, 440px) 1fr; gap: 18px; align-items: start;
+  }
+  @media (max-width: 920px) {
+    .day-grid { grid-template-columns: 1fr; }
+    .map-col { position: static !important; }
+  }
+
+  .map-col { position: sticky; top: 116px; }
+  .map-card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 12px; box-shadow: var(--shadow);
+  }
+  .map-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px;
+    margin-bottom: 8px;
+  }
+  .map-head h4 { margin: 0; font-size: 13.5px; color: var(--ink); }
+  .mode-legend {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px;
+    font-size: 11px; font-weight: 700;
+  }
+  .ml-chip {
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 2px 7px; border-radius: 999px; border: 1px solid transparent;
+  }
+  .ml-drive { background: var(--accent-soft); color: var(--accent-text); border-color: #E7C2BC; }
+  .ml-walk  { background: var(--teal-soft); color: var(--teal-text); border-color: #C2D8DC; }
+  .ml-taxi  { background: var(--taxi-soft); color: var(--taxi-text); border-color: #D2C3E4; }
+
+  .map-svg {
+    width: 100%; height: auto; display: block;
+    background: #F5F2EA; border-radius: 10px; border: 1px solid #E8E1D3;
+  }
+  .map-pin { cursor: pointer; transition: transform 0.15s ease; transform-box: fill-box; transform-origin: center; }
+  .map-pin:hover, .map-pin.hl { transform: scale(1.24); }
+  .seg-line { cursor: pointer; transition: stroke-width 0.15s ease, opacity 0.15s ease; }
+  .seg-line.hl { stroke-width: 4.8 !important; opacity: 1 !important; }
+  .seg-pill { cursor: pointer; transition: opacity 0.15s ease; }
+  .seg-pill.hl rect { stroke-width: 2.1 !important; filter: drop-shadow(0 2px 5px rgba(35,32,29,0.24)); }
+
+  /* 縮圖正下方分段交通・時間・距離條 */
+  .seg-strip {
+    margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 8px;
+    display: flex; flex-direction: column; gap: 5px;
+    max-height: 240px; overflow-y: auto;
+  }
+  .seg-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 5px 8px; border-radius: 8px; font-size: 11.5px;
+    background: var(--surface-soft); border: 1px solid var(--line);
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .seg-row:hover, .seg-row.hl {
+    background: #FFF; border-color: var(--accent); box-shadow: 0 1px 6px rgba(35,32,29,0.08);
+  }
+  .seg-row-left { display: flex; align-items: center; gap: 5px; min-width: 0; }
+  .seg-idx {
+    font-weight: 700; font-size: 10.5px; color: #FFF; background: var(--ink);
+    padding: 1px 6px; border-radius: 999px; flex: 0 0 auto;
+  }
+  .seg-name {
+    color: var(--ink-muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .seg-badge {
+    flex: 0 0 auto; font-weight: 700; font-size: 11px; padding: 1px 7px; border-radius: 999px;
+    white-space: nowrap;
+  }
+  .seg-badge.drive { background: var(--accent-soft); color: var(--accent-text); }
+  .seg-badge.walk  { background: var(--teal-soft); color: var(--teal-text); }
+  .seg-badge.taxi  { background: var(--taxi-soft); color: var(--taxi-text); }
+  .map-foot { margin-top: 7px; font-size: 10.5px; color: #8A8073; text-align: center; }
+
+  /* 移動連接條（卡片間） */
+  .leg {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    margin: 7px 0 7px 16px; padding: 7px 12px;
+    border-left: 3.5px dashed #C7BAA3; background: rgba(243,238,229,0.72);
+    border-radius: 0 10px 10px 0; font-size: 12.5px; color: var(--ink-muted);
+    transition: all 0.15s ease;
+  }
+  .leg.drive { border-left-color: var(--accent); border-left-style: solid; }
+  .leg.walk  { border-left-color: var(--teal); border-left-style: dashed; }
+  .leg.taxi  { border-left-color: var(--taxi); border-left-style: dotted; }
+  .leg.hl { background: #FFF; box-shadow: 0 2px 10px rgba(35,32,29,0.09); }
+  .leg-main { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+  .leg-mode { font-weight: 700; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; }
+  .leg-mode.drive { color: var(--accent-text); background: var(--accent-soft); }
+  .leg-mode.walk  { color: var(--teal-text); background: var(--teal-soft); }
+  .leg-mode.taxi  { color: var(--taxi-text); background: var(--taxi-soft); }
+  .leg-stat { color: var(--ink); font-weight: 700; }
+  .leg-note { font-size: 11.5px; color: var(--ink-muted); }
+
+  /* 選項群組與行程卡片 */
+  .slot-group {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow);
+    margin-bottom: 4px;
+  }
+  .slot-group.multi { border: 1.5px solid #D5C5AA; background: #FFFEFC; }
+  .slot-group-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 8px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--line);
+  }
+  .slot-group-label { font-size: 13px; font-weight: 700; color: var(--accent); display: flex; align-items: center; gap: 6px; }
+  .opt-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+  .opt-pill {
+    border: 1px solid var(--line); background: var(--surface-soft); color: var(--ink-muted);
+    padding: 4px 10px; border-radius: 999px; font-size: 11.5px; cursor: pointer; font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .opt-pill:hover { border-color: #C7BAA3; color: var(--ink); }
+  .opt-pill.active { background: var(--teal); color: #FFF; border-color: var(--teal); font-weight: 700; }
+  .opt-pill.closed-tag { text-decoration: line-through; opacity: 0.72; }
+
+  .stop-card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 12px; padding: 12px; display: grid; grid-template-columns: 168px 1fr; gap: 14px;
+    transition: border-color 0.15s, opacity 0.15s, box-shadow 0.15s;
+  }
+  .slot-group .stop-card { box-shadow: none; margin-top: 10px; }
+  .slot-group .stop-card:first-of-type { margin-top: 0; }
+  .stop-card.hl { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(184,74,57,0.22); }
+  .stop-card.inactive { opacity: 0.44; background: #F8F5EF; }
+  @media (max-width: 600px) { .stop-card { grid-template-columns: 1fr; } }
+
+  .thumb-col { display: flex; flex-direction: column; gap: 6px; }
+  .thumb-link {
+    display: block; position: relative; border-radius: 10px; overflow: hidden;
+    aspect-ratio: 4 / 3; border: 1px solid var(--line); background: #EEE7DA;
+  }
+  .thumb-link svg, .thumb-link img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb-badge {
+    position: absolute; right: 6px; bottom: 6px;
+    background: rgba(25,22,19,0.8); color: #FFF; font-size: 10.5px;
+    padding: 3px 8px; border-radius: 999px; backdrop-filter: blur(2px);
+  }
+  .thumb-tools { display: flex; gap: 4px; flex-wrap: wrap; }
+  .thumb-tools button, .thumb-tools label {
+    font-size: 11px; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--line);
+    background: var(--surface-soft); color: var(--ink-muted); cursor: pointer; font-family: inherit;
+  }
+  .thumb-tools input[type="file"] { display: none; }
+
+  .stop-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 4px; }
+  .stop-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #FFF;
+    font-size: 11.5px; font-weight: 700; padding: 0 5px;
+  }
+  .stop-num.opt { background: var(--teal); }
+  .stop-time { font-size: 12px; font-weight: 700; color: var(--teal-text); background: var(--teal-soft); padding: 1px 8px; border-radius: 999px; }
+  .stop-cat { font-size: 11px; color: var(--ink-muted); background: var(--surface-soft); padding: 1px 7px; border-radius: 6px; }
+  .stop-status { font-size: 11px; font-weight: 700; color: #FFF; background: var(--teal); padding: 1px 7px; border-radius: 6px; }
+  .stop-status.off { background: #9A9185; }
+  .stop-status.closed { background: var(--accent); }
+  .stop-title { margin: 2px 0 4px; font-size: 16px; font-weight: 700; }
+  .stop-addr { font-size: 12px; color: var(--ink-muted); margin-bottom: 6px; }
+  .stop-desc { font-size: 13px; margin: 0 0 8px; }
+
+  /* 菜單推薦 */
+  .menu-box {
+    background: #FBF7F0; border: 1px solid #EAE0CF; border-radius: 10px;
+    padding: 8px 11px; margin-top: 6px; font-size: 12.5px;
+  }
+  .menu-title { font-weight: 700; color: var(--accent); margin-bottom: 5px; font-size: 12px; }
+  .menu-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .menu-list li { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+  .mtag {
+    font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 4px; flex: 0 0 auto;
+    background: var(--accent-soft); color: var(--accent-text);
+  }
+  .mtag.share { background: var(--teal-soft); color: var(--teal-text); }
+  .mtag.light { background: #E6F1E6; color: #2F6637; }
+  .mtag.warn { background: var(--gold-soft); color: var(--gold-text); }
+  .dish { font-weight: 700; color: var(--ink); }
+  .dish-note { color: var(--ink-muted); font-size: 12px; }
+
+  .warn-inline {
+    margin-top: 6px; font-size: 12px; color: var(--gold-text); background: var(--gold-soft);
+    padding: 5px 9px; border-radius: 7px;
+  }
+  .warn-inline.red {
+    color: var(--accent-text); background: var(--accent-soft);
+  }
+
+  /* 檢核表與備忘錄 */
+  .check-list { list-style: none; padding: 0; margin: 0; }
+  .check-list li {
+    display: flex; align-items: flex-start; gap: 10px; padding: 9px 4px;
+    border-bottom: 1px solid var(--line); font-size: 13.5px;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list input[type="checkbox"] { width: 17px; height: 17px; margin-top: 3px; accent-color: var(--teal); flex: 0 0 auto; cursor: pointer; }
+  .check-list li.done label { text-decoration: line-through; color: var(--ink-muted); }
+  textarea.memo {
+    width: 100%; min-height: 120px; border: 1px solid var(--line); border-radius: 10px;
+    padding: 10px 12px; font-family: inherit; font-size: 13.5px; background: #FFFEFB; color: var(--ink);
+  }
+  .reset-confirm-bar {
+    display: none; align-items: center; gap: 8px; flex-wrap: wrap;
+    background: var(--accent-soft); border: 1px solid rgba(184,74,57,0.35);
+    padding: 8px 12px; border-radius: 10px; margin-top: 10px; font-size: 12.5px; color: var(--accent-text);
+  }
+  .reset-confirm-bar.open { display: flex; }
+
+  /* Toast */
+  .toast {
+    position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(20px);
+    background: var(--ink); color: #FFF; padding: 9px 18px; border-radius: 999px;
+    font-size: 13px; opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 200;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* 列印樣式：A4 每天一頁 */
+  @media print {
+    @page { size: A4 portrait; margin: 10mm; }
+    body { background: #FFF; background-image: none; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    .topbar, .toast, .thumb-tools, .opt-pills, .route-btns, .no-print { display: none !important; }
+    .container { max-width: none; padding: 0; }
+    .panel { display: block !important; page-break-after: always; break-after: page; }
+    .panel:last-of-type { page-break-after: auto; break-after: auto; }
+    .day-grid { grid-template-columns: 265px 1fr; gap: 10px; }
+    .map-col { position: static !important; }
+    .seg-strip { max-height: none; overflow: visible; }
+    .stop-card { grid-template-columns: 106px 1fr; gap: 8px; padding: 8px; break-inside: avoid; }
+    .stop-card.inactive { opacity: 0.35; }
+    .card, .day-header, .slot-group, .map-card { box-shadow: none; break-inside: avoid; }
+    .leg { break-inside: avoid; }
+    .thumb-badge { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar no-print">
+  <div class="topbar-inner">
+    <div class="brand">
+      <h1>台南・高雄五天四夜家庭旅遊</h1>
+      <span>v9 雙日期模式・SVG路線時間膠囊・四晚連住煙波大飯店台南館</span>
+    </div>
+
+    <div class="mode-switcher" role="group" aria-label="日期模式切換">
+      <button type="button" class="mode-btn" id="modeOrigBtn" onclick="setDateMode('orig')">1/7–1/11 原定版</button>
+      <button type="button" class="mode-btn weekday" id="modeWeekBtn" onclick="setDateMode('weekday')">1/4–1/8 平日版</button>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn btn-gold" onclick="downloadHtml('index.html')" title="直接拖進 Netlify Drop 上線">下載 index.html</button>
+      <button type="button" class="btn" onclick="downloadHtml('tainan-kaohsiung-trip-2027-v9.html')">下載 v9 HTML</button>
+      <button type="button" class="btn btn-teal" onclick="copySummary()">複製 LINE 摘要</button>
+      <button type="button" class="btn btn-primary" onclick="window.print()">列印全部</button>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="行程分頁"></nav>
+</header>
+
+<main class="container" id="app"></main>
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'tk_trip_2027_v9';
+
+const DEFAULT_STATE = {
+  dateMode: 'orig',       // orig (1/7-1/11) | weekday (1/4-1/8)
+  activeTab: 'overview',
+  d1_lunch: 'ayu',        // orig 預設 ayu；切換到 weekday 時預設自動對調成 asha
+  d1_dinner: 'both',      // both | cai | awen
+  d2_dinner: 'both',      // both | shuixian | huang
+  d3_bfast: 'both',       // both | guo | yiwei
+  d3_museum: false,
+  d3_thespring: true,
+  d4_bfast: 'both',       // both | porridge | mutton | hotel
+  d4_pm: 'qiaotou',       // qiaotou | tendrum | hotel
+  d5_bfast: 'shrimp',     // shrimp | hotel
+  d5_am: 'rest',          // rest | market
+  checks: {},
+  memo: '',
+  customImgs: {}
+};
+
+let state = loadState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    const p = JSON.parse(raw);
+    return {
+      ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+      ...p,
+      checks: p.checks || {},
+      customImgs: p.customImgs || {}
+    };
+  } catch (e) {
+    return JSON.parse(JSON.stringify(DEFAULT_STATE));
+  }
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch (e) { showToast('瀏覽器儲存空間不足，請減少上傳大圖'); }
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+/* 相容 iFrame 的複製函式 */
+function copyText(txt, okMsg) {
+  const ta = document.createElement('textarea');
+  ta.value = txt;
+  ta.style.position = 'fixed';
+  ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    showToast(okMsg || '已複製：' + txt);
+  } catch (e) {
+    showToast('請手動選取內容複製');
+  }
+  document.body.removeChild(ta);
+}
+
+/* 一鍵 Blob 下載完整 HTML */
+function downloadHtml(filename) {
+  const htmlStr = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('已開始下載 ' + filename);
+}
+
+/* Google Maps 官方查詢字串 URL（嚴格不使用易失效 place_id，每條路線最多 5 站） */
+function gmapsPlaceUrl(query) {
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
+}
+function gmapsRouteUrl(queries, mode = 'driving') {
+  const list = queries.filter(Boolean).slice(0, 5);
+  if (list.length < 2) return gmapsPlaceUrl(list[0] || '煙波大飯店台南館 台南市中西區永福路一段269號');
+  const origin = encodeURIComponent(list[0]);
+  const dest = encodeURIComponent(list[list.length - 1]);
+  const mid = list.slice(1, -1).map(encodeURIComponent).join('|');
+  return `https://www.google.com/maps/dir/?api=1&travelmode=${mode}&origin=${origin}&destination=${dest}${mid ? '&waypoints=' + mid : ''}`;
+}
+
+/* 日期標籤對照 */
+function getDates() {
+  return state.dateMode === 'orig'
+    ? { d1: '1/7（四）', d2: '1/8（五）', d3: '1/9（六）', d4: '1/10（日）', d5: '1/11（一）', range: '2027/1/7（四）– 1/11（一）' }
+    : { d1: '1/4（一）', d2: '1/5（二）', d3: '1/6（三）', d4: '1/7（四）', d5: '1/8（五）', range: '2027/1/4（一）– 1/8（五）' };
+}
+
+/* 交通方式樣式（依需求：開車磚紅實線、步行港青虛線、計程車紫褐點線） */
+const MODE_META = {
+  drive: { label: '開車', icon: '🚗', color: '#B84A39', bg: '#F6E5E1', text: '#8A2E20', strokeW: 2.8, dash: 'none', gm: 'driving' },
+  walk:  { label: '步行', icon: '🚶', color: '#2B626B', bg: '#E3EEF0', text: '#1B4A52', strokeW: 2.3, dash: '6 4',  gm: 'walking' },
+  taxi:  { label: '計程車', icon: '🚕', color: '#6D4C91', bg: '#EFE8F6', text: '#4B3168', strokeW: 2.6, dash: '2 4',  gm: 'driving' }
+};
+
+/* 精準地點與菜單資料庫 */
+const PLACES = {
+  hsr_tn: {
+    id: 'hsr_tn', name: '高鐵台南站', cat: '交通', area: '歸仁區歸仁大道100號',
+    lat: 22.92464, lng: 120.28566, gm: '高鐵台南站 歸仁區歸仁大道100號',
+    c1: '#DCE9EC', c2: '#2B626B', icon: 'rail',
+    desc: '直接於高鐵台南站取車與還車；返程預計搭乘 15:00 高鐵北返。'
+  },
+  ayu: {
+    id: 'ayu', name: '阿裕牛肉涮涮鍋（崑崙店）', cat: '午餐', area: '仁德區崑崙路733-1號',
+    lat: 22.94044, lng: 120.26114, gm: '阿裕牛肉涮涮鍋 崑崙店 仁德區崑崙路733-1號',
+    c1: '#F7E4DF', c2: '#B84A39', icon: 'pot',
+    desc: '週一、二公休；週三至日 10:00–14:00、17:00–21:00。現場候位無法訂位，空間寬敞附大停車場。',
+    menu: [
+      { tag: '必點', cls: '', dish: '溫體牛火鍋鍋底＋現切上等瘦肉／偏瘦彈性部位', note: '入湯 3–5 秒即食' },
+      { tag: '分食', cls: 'share', dish: '牛肉燥飯 2 碗分食', note: '留胃口涮肉' },
+      { tag: '清爽', cls: 'light', dish: '高麗菜、玉米、豆皮、手工丸', note: '煮出鮮甜湯底' }
+    ]
+  },
+  asha: {
+    id: 'asha', name: 'A SHA 三井店｜尋真台南菜', cat: '午餐', area: '歸仁區歸仁大道101號1F',
+    lat: 22.92499, lng: 120.28813, gm: 'A SHA 尋真台南菜 三井店 歸仁區歸仁大道101號1樓',
+    c1: '#F7E3DD', c2: '#9E382B', icon: 'feast',
+    desc: '06-303-3288｜11:00–14:30、17:00–21:00｜參考低消 NT$600＋10%。建議提前訂位並預留招牌菜。',
+    menu: [
+      { tag: '必點', cls: '', dish: '紅蟳米糕（訂位時先預留）', note: '製作費時熱門易完售' },
+      { tag: '分食', cls: 'share', dish: '烏魚子冷盤', note: '經典台菜開場' },
+      { tag: '分食', cls: 'share', dish: '鮮魚或蝦棗', note: '避開重複內臟類' },
+      { tag: '清爽', cls: 'light', dish: '清炒時蔬＋溫潤湯品', note: '四人均衡舒服' }
+    ]
+  },
+  liujiazhuang: {
+    id: 'liujiazhuang', name: '劉家莊牛肉爐', cat: '午餐選項', area: '永康區四維街21號',
+    lat: 23.0278, lng: 120.2498, gm: '劉家莊牛肉爐 永康區四維街21號',
+    c1: '#F7E4DF', c2: '#A83F30', icon: 'pot',
+    desc: '06-233-5757｜週一 11:00–21:00（週二休）｜僅收現金、免費停車場、可訂位。',
+    menu: [
+      { tag: '必點', cls: '', dish: '牛大骨甘蔗湯底＋溫體牛肉盤', note: '台南老牌溫體牛鍋' },
+      { tag: '分食', cls: 'share', dish: '牛腩鍋底', note: '燉煮軟嫩好入口' },
+      { tag: '清爽', cls: 'light', dish: '牛肉炒青菜＋肉燥飯', note: '搭蔬菜解膩' }
+    ]
+  },
+  lai: {
+    id: 'lai', name: '徠 台灣新知味 台南歸仁總店', cat: '午餐選項', area: '歸仁區中山路三段455號',
+    lat: 22.9685, lng: 120.2928, gm: '徠 台灣新知味 台南歸仁總店 中山路三段455號',
+    c1: '#F5EFE0', c2: '#9C762F', icon: 'feast',
+    desc: '週一至五 11:30–14:00｜免費室內／平面停車場，無障礙空間友善。建議訂位時確認當期午間合菜菜單。'
+  },
+  unagi: {
+    id: 'unagi', name: '大江戶町鰻屋（三井1F）', cat: '午餐選項', area: '歸仁區歸仁大道101號1F',
+    lat: 22.9248, lng: 120.2884, gm: '大江戶町鰻屋 台南三井店 歸仁大道101號',
+    c1: '#F6E8DC', c2: '#8F5328', icon: 'fish',
+    desc: '06-303-3222｜百貨內好停車冷氣足，口味溫潤不油炸。',
+    menu: [
+      { tag: '必點', cls: '', dish: '夢幻鰻魚桶飯 3+1 吃', note: '原味、蔥花芥末、溫泉蛋、茶泡飯' },
+      { tag: '分食', cls: 'share', dish: '玉子燒＋清湯', note: '長輩接受度高' }
+    ]
+  },
+  december: {
+    id: 'december', name: '十二月粥品（三井3F）', cat: '午餐選項', area: '歸仁區歸仁大道101號3F',
+    lat: 22.9251, lng: 120.2882, gm: '十二月粥品 台南三井店 歸仁大道101號3F',
+    c1: '#EFECE3', c2: '#5B6D5B', icon: 'bowl',
+    desc: '06-303-2200｜百貨內清爽砂鍋粥，剛下高鐵暖胃零負擔。',
+    menu: [
+      { tag: '必點', cls: '', dish: '鮮蝦／土雞干貝砂鍋粥', note: '現煮熱粥綿密鮮甜' },
+      { tag: '清爽', cls: 'light', dish: '清炒時蔬＋茶飲', note: '四人合點好分配' }
+    ]
+  },
+  wenzhang: {
+    id: 'wenzhang', name: '文章牛肉湯 東寧旗艦店', cat: '午餐選項', area: '東區東寧路449號',
+    lat: 22.9904, lng: 120.2285, gm: '文章牛肉湯 東寧旗艦店 東區東寧路449號',
+    c1: '#F6E5E1', c2: '#B84A39', icon: 'pot',
+    desc: '週一 11:30 開（週四休）｜櫃台點餐不可訂位，尖峰常需排隊。',
+    menu: [
+      { tag: '必點', cls: '', dish: '招牌牛肉湯', note: '清甜溫體牛湯頭' },
+      { tag: '分食', cls: 'share', dish: '炒牛肉蔬菜＋捲餅', note: '增加飽足感' }
+    ]
+  },
+  yige: {
+    id: 'yige', name: '億哥牛肉湯', cat: '午餐選項', area: '東區裕農路574號',
+    lat: 22.9885, lng: 120.2368, gm: '億哥牛肉湯 東區裕農路574號',
+    c1: '#F6E5E1', c2: '#A84232', icon: 'pot',
+    desc: '24 小時營業｜免費停車場，時間彈性不用卡午休。',
+    menu: [
+      { tag: '必點', cls: '', dish: '清燙牛肉湯', note: '湯鮮肉嫩' },
+      { tag: '分食', cls: 'share', dish: '牛肉燥飯＋捲餅', note: '可搭小菜' }
+    ]
+  },
+  xiaomu: {
+    id: 'xiaomu', name: '小牧鍋-台南裕農店', cat: '午餐選項', area: '東區裕農路933號',
+    lat: 22.9879, lng: 120.2452, gm: '小牧鍋 台南裕農店 東區裕農路933號',
+    c1: '#F4EAE0', c2: '#7D4E38', icon: 'pot',
+    desc: '週一 11:00–22:00｜支援線上訂位，空間新穎乾淨（可停南聖公園旁）。',
+    menu: [
+      { tag: '必點', cls: '', dish: '熟成牛鍋物＋自助菜吧', note: '蔬菜選擇豐富' }
+    ]
+  },
+  justcafe: {
+    id: 'justcafe', name: 'Just Café 捷食藝（虎山館）', cat: '午餐選項', area: '仁德區文華路二段300號',
+    lat: 22.9369, lng: 120.2286, gm: 'Just Café 捷食藝 捷絲旅台南虎山館 文華路二段300號',
+    c1: '#E6ECEE', c2: '#2B626B', icon: 'hotel',
+    desc: '06-266-2528｜11:30–14:30｜離奇美最近（開車約 6 分），環境安靜精緻。'
+  },
+  amei: {
+    id: 'amei', name: '阿美飯店', cat: '午餐選項', area: '中西區民權路二段98號',
+    lat: 22.9949, lng: 120.2054, gm: '阿美飯店 中西區民權路二段98號',
+    c1: '#F5E4DE', c2: '#9E382B', icon: 'feast',
+    desc: '06-222-2848｜11:30–14:00（週二、三休）｜午間對面有特約停車場。',
+    menu: [
+      { tag: '必點', cls: '', dish: '砂鍋鴨＋肉米蝦', note: '避開與 A Sha 紅蟳米糕重複' }
+    ]
+  },
+  xinxin: {
+    id: 'xinxin', name: '欣欣餐廳（阿塗師）', cat: '午餐選項', area: '中西區民族路二段245號',
+    lat: 22.9968, lng: 120.2015, gm: '欣欣餐廳 阿塗師 中西區民族路二段245號',
+    c1: '#F5E4DE', c2: '#8A3B2E', icon: 'feast',
+    desc: '06-222-2509｜11:30–14:00（無公休）｜老字號台菜可刷卡，周邊較難停車。',
+    menu: [
+      { tag: '必點', cls: '', dish: '經典府城合菜、清蒸鮮魚、時蔬', note: '建議提前訂位' }
+    ]
+  },
+  chimei: {
+    id: 'chimei', name: '奇美博物館', cat: '景點', area: '仁德區文華路二段66號',
+    lat: 22.93456, lng: 120.22603, gm: '奇美博物館 仁德區文華路二段66號',
+    c1: '#ECE8DF', c2: '#7F6A4A', icon: 'museum',
+    desc: '週三休館；室內冷氣展廳平緩好逛、有電梯，非常適合長輩。'
+  },
+  lakeshore: {
+    id: 'lakeshore', name: '煙波大飯店台南館', cat: '住宿', area: '中西區永福路一段269號',
+    lat: 22.98897, lng: 120.20003, gm: '煙波大飯店台南館 中西區永福路一段269號',
+    c1: '#DFE8EB', c2: '#234951', icon: 'hotel',
+    desc: '房價含早餐但預計不吃，四晚連住免搬行李。緊鄰保安路與美術館 2 館。'
+  },
+  cai: {
+    id: 'cai', name: '蔡三毛豬血攤 府城王宮口支攤', cat: '晚餐選項', area: '中西區保安路46號',
+    lat: 22.99034, lng: 120.19666, gm: '蔡三毛豬血攤 保安路46號',
+    c1: '#F6E6DF', c2: '#A84836', icon: 'bowl',
+    desc: '煙波步行圈內老字號，湯頭清爽不膩。',
+    menu: [
+      { tag: '必點', cls: '', dish: '豬血湯／大腸豬血湯', note: '酸菜與胡椒可酌量調整' },
+      { tag: '分食', cls: 'share', dish: '綜合湯分食', note: '多試幾種部位' },
+      { tag: '分食', cls: 'share', dish: '少點肉燥飯', note: '留胃口給阿文米粿' }
+    ]
+  },
+  awen: {
+    id: 'awen', name: '阿文米粿', cat: '晚餐選項', area: '中西區保安路74號',
+    lat: 22.99048, lng: 120.19608, gm: '阿文米粿 保安路74號',
+    c1: '#F8EFE0', c2: '#B07E2C', icon: 'plate',
+    desc: '與蔡三毛同在保安路，相距僅 63 m（步行 1 分），非常適合兩家合點分食。',
+    menu: [
+      { tag: '必點', cls: '', dish: '招牌煎米粿加蛋', note: '外酥內軟配筍絲芡汁' },
+      { tag: '清爽', cls: 'light', dish: '筍絲湯', note: '搭熱清湯平衡口感' },
+      { tag: '留意', cls: 'warn', dish: '四人先合點 1–2 份', note: '米粿紮實易飽' }
+    ]
+  },
+  axing: {
+    id: 'axing', name: '阿興虱目魚', cat: '早餐', area: '北區文賢路311號',
+    lat: 23.00654, lng: 120.19344, gm: '阿興虱目魚 北區文賢路311號',
+    c1: '#E5EFF0', c2: '#2B626B', icon: 'fish',
+    desc: '在地人氣早市魚湯店，翻桌快，早點出門順往四草。',
+    menu: [
+      { tag: '必點', cls: '', dish: '無刺虱目魚肚湯／魚皮湯', note: '清甜暖胃' },
+      { tag: '必點', cls: '', dish: '蒜頭飯', note: '招牌蒜香' },
+      { tag: '分食', cls: 'share', dish: '香煎魚肚分食', note: '避免偏油' }
+    ]
+  },
+  sicao: {
+    id: 'sicao', name: '四草綠色隧道（大眾廟）', cat: '景點', area: '安南區大眾路360號',
+    lat: 23.01964, lng: 120.13615, gm: '四草綠色隧道 大眾廟 安南區大眾路360號',
+    c1: '#E3EFE4', c2: '#3B7048', icon: 'boat',
+    desc: '搭竹筏穿行紅樹林，免走長路。一月海風偏涼，請幫爸媽備防風外套與帽子。'
+  },
+  luermen: {
+    id: 'luermen', name: '臺南土城正統鹿耳門聖母廟', cat: '景點', area: '安南區城安路160號',
+    lat: 23.06802, lng: 120.12724, gm: '正統鹿耳門聖母廟 安南區城安路160號',
+    c1: '#F7E7DF', c2: '#A84232', icon: 'temple',
+    desc: '建築宏偉且停車空間大，周邊空曠冬天風較強。'
+  },
+  pinniu: {
+    id: 'pinniu', name: '品牛牛肉湯', cat: '午餐', area: '安南區海佃路二段422號',
+    lat: 23.03867, lng: 120.18828, gm: '品牛牛肉湯 安南區海佃路二段422號',
+    c1: '#F6E5E1', c2: '#B84A39', icon: 'pot',
+    desc: '安南區溫體牛肉湯與熱炒（一般週一休，週二／週五請出發前再覆核）。',
+    menu: [
+      { tag: '必點', cls: '', dish: '清燙牛肉湯（瘦肉）', note: '彈嫩爽口' },
+      { tag: '分食', cls: 'share', dish: '芥蘭炒牛肉或蔥爆牛肉', note: '配白飯均衡' }
+    ]
+  },
+  anping_fort: {
+    id: 'anping_fort', name: '安平古堡', cat: '景點', area: '安平區國勝路82號',
+    lat: 23.00151, lng: 120.16062, gm: '安平古堡 安平區國勝路82號',
+    c1: '#F3E5D8', c2: '#9E5432', icon: 'fort',
+    desc: '平緩老城遺跡（一般約 17:10 閉館）；逛完先回煙波午休充電。'
+  },
+  shuixian: {
+    id: 'shuixian', name: '水仙宮粽葉米糕', cat: '晚餐選項', area: '中西區民權路三段44號',
+    lat: 22.99652, lng: 120.19849, gm: '水仙宮粽葉米糕 中西區民權路三段44號',
+    c1: '#F5EFE0', c2: '#9C762F', icon: 'bowl',
+    desc: '一般 16:00 開門，與黃家鱔魚意麵就在隔壁（0 分）。',
+    menu: [
+      { tag: '必點', cls: '', dish: '粽葉米糕 2–3 碗分食', note: '留肚給隔壁黃家' },
+      { tag: '清爽', cls: 'light', dish: '四神湯', note: '溫潤解膩' }
+    ]
+  },
+  huang: {
+    id: 'huang', name: '黃家鱔魚意麵', cat: '晚餐選項', area: '中西區民權路三段46號',
+    lat: 22.99648, lng: 120.19847, gm: '黃家鱔魚意麵 中西區民權路三段46號',
+    c1: '#F7E4DC', c2: '#B84A39', icon: 'wok',
+    desc: '就在水仙宮米糕隔壁，大火快炒鑊氣足。',
+    menu: [
+      { tag: '必點', cls: '', dish: '乾炒鱔魚意麵', note: '焦香爽脆' },
+      { tag: '分食', cls: 'share', dish: '羹湯鱔魚意麵或乾炒花枝意麵', note: '可換口味' }
+    ]
+  },
+  guo: {
+    id: 'guo', name: '郭家粽', cat: '早餐選項', area: '中西區友愛街117號',
+    lat: 22.99135, lng: 120.19960, gm: '郭家粽 中西區友愛街117號',
+    c1: '#EFECE1', c2: '#5B7645', icon: 'leaf',
+    desc: '傳統市場早點，軟糯清爽。',
+    menu: [
+      { tag: '必點', cls: '', dish: '菜粽＋肉粽對切分食', note: '留肚給一味品' },
+      { tag: '清爽', cls: 'light', dish: '味噌湯', note: '清爽解膩' }
+    ]
+  },
+  yiwei: {
+    id: 'yiwei', name: '一味品碗粿魚羹', cat: '早餐選項', area: '中西區國華街三段177號',
+    lat: 22.99755, lng: 120.19890, gm: '一味品碗粿魚羹 中西區國華街三段177號',
+    c1: '#F4EAE0', c2: '#8C5B36', icon: 'bowl',
+    desc: '一般週二休；吃完步行即達赤崁樓。',
+    menu: [
+      { tag: '必點', cls: '', dish: '碗粿 2–3 碗＋魚羹 2 碗分食', note: '保留胃口給午餐' }
+    ]
+  },
+  chihkan: {
+    id: 'chihkan', name: '赤崁樓', cat: '景點', area: '中西區民族路二段212號',
+    lat: 22.99748, lng: 120.20254, gm: '赤崁樓 中西區民族路二段212號',
+    c1: '#F5E4DE', c2: '#B84A39', icon: 'temple',
+    desc: '府城指標古蹟，庭園平緩適合早步散心。'
+  },
+  wumiao: {
+    id: 'wumiao', name: '臺灣祀典武廟', cat: '景點', area: '中西區永福路二段229號',
+    lat: 22.99660, lng: 120.20218, gm: '臺灣祀典武廟 中西區永福路二段229號',
+    c1: '#F6E2DC', c2: '#9E382B', icon: 'temple',
+    desc: '就在赤崁樓斜對面，過馬路即達。'
+  },
+  duxiaoyue: {
+    id: 'duxiaoyue', name: '度小月擔仔麵 赤崁店', cat: '午餐', area: '中西區民族路二段216號',
+    lat: 22.99720, lng: 120.20196, gm: '度小月擔仔麵 赤崁店 中西區民族路二段216號',
+    c1: '#F4EAE0', c2: '#B07E2C', icon: 'noodle',
+    desc: '室內有冷氣座位，份量小巧剛剛好。',
+    menu: [
+      { tag: '必點', cls: '', dish: '擔仔麵（湯／乾）＋滷蛋貢丸', note: '吃蝦湯與肉燥香氣' },
+      { tag: '分食', cls: 'share', dish: '黃金蝦捲分食＋燙青菜', note: '均衡搭配' }
+    ]
+  },
+  tiantan: {
+    id: 'tiantan', name: '臺灣首廟天壇', cat: '景點', area: '中西區忠義路二段84巷16號',
+    lat: 22.99376, lng: 120.20417, gm: '臺灣首廟天壇 中西區忠義路二段84巷16號',
+    c1: '#F6E7DD', c2: '#A84832', icon: 'temple',
+    desc: '以「一」字匾聞名的府城古廟。'
+  },
+  confucius: {
+    id: 'confucius', name: '臺南孔廟', cat: '景點', area: '中西區南門路2號',
+    lat: 22.99053, lng: 120.20404, gm: '臺南孔廟 中西區南門路2號',
+    c1: '#F4E5DF', c2: '#9E3E2E', icon: 'temple',
+    desc: '大榕樹綠蔭平緩好走，午後散步舒服。'
+  },
+  hayashi: {
+    id: 'hayashi', name: '林百貨', cat: '景點', area: '中西區忠義路二段63號',
+    lat: 22.99179, lng: 120.20252, gm: '林百貨 中西區忠義路二段63號',
+    c1: '#F2E8D8', c2: '#8C6239', icon: 'shop',
+    desc: '復古指針電梯與頂樓鳥居，好逛又有冷氣伴手禮。'
+  },
+  artmuseum: {
+    id: 'artmuseum', name: '臺南市美術館 2 館（備案）', cat: '備案景點', area: '中西區忠義路二段1號',
+    lat: 22.99010, lng: 120.20070, gm: '臺南市美術館2館 中西區忠義路二段1號',
+    c1: '#EEF0F0', c2: '#4A5D66', icon: 'museum',
+    desc: '就在煙波正對面，吹冷氣歇腳首選。'
+  },
+  yiqi: {
+    id: 'yiqi', name: '壹柒炒鱔魚', cat: '晚餐', area: '中西區金華路三段248-1號',
+    lat: 22.99514, lng: 120.19400, gm: '壹柒炒鱔魚 中西區金華路三段248-1號',
+    c1: '#F7E5DE', c2: '#B84A39', icon: 'wok',
+    desc: '建議多搭花枝或腰只，避開與 Day 2 黃家單調重複。',
+    menu: [
+      { tag: '必點', cls: '', dish: '乾炒鱔魚意麵', note: '大火焦香' },
+      { tag: '分食', cls: 'share', dish: '炒花枝／腰只換口感＋炒青菜', note: '豐富度高' }
+    ]
+  },
+  thespring: {
+    id: 'thespring', name: '河樂廣場（看體力）', cat: '晚間散步', area: '中西區中正路343-20號',
+    lat: 22.99366, lng: 120.19405, gm: '河樂廣場 中西區中正路343-20號',
+    c1: '#E0ECEF', c2: '#2B626B', icon: 'water',
+    desc: '晚風靠水偏涼請備外套；平坦開闊，累了可直接回煙波。'
+  },
+  porridge: {
+    id: 'porridge', name: '大勇街無名鹹粥', cat: '早餐選項', area: '中西區大勇街85號',
+    lat: 22.98984, lng: 120.19331, gm: '大勇街無名鹹粥 中西區大勇街85號',
+    c1: '#EFECE3', c2: '#4F6C70', icon: 'bowl',
+    desc: '建議 07:00–07:30 先來吃，吃完方便南下佛光山。',
+    menu: [
+      { tag: '必點', cls: '', dish: '虱目魚鹹粥、土魠魚鹹粥分食', note: '鮮美暖胃' }
+    ]
+  },
+  mutton: {
+    id: 'mutton', name: '無名羊肉湯-大菜市', cat: '早餐選項', area: '中西區府前路二段144號',
+    lat: 22.99134, lng: 120.19446, gm: '無名羊肉湯 大菜市 中西區府前路二段144號',
+    c1: '#F4EAE0', c2: '#8C5B36', icon: 'pot',
+    desc: '薑絲清湯溫潤鮮嫩不燥熱。',
+    menu: [
+      { tag: '必點', cls: '', dish: '招牌清湯羊肉湯', note: '清甜無腥' },
+      { tag: '分食', cls: 'share', dish: '清湯羊雜分食＋白飯', note: '視胃口點餐' }
+    ]
+  },
+  lakeshore_bf: {
+    id: 'lakeshore_bf', name: '煙波早餐（偷懶選項）', cat: '早餐選項', area: '中西區永福路一段269號',
+    lat: 22.98897, lng: 120.20003, gm: '煙波大飯店台南館 中西區永福路一段269號',
+    c1: '#DFE8EB', c2: '#234951', icon: 'hotel',
+    desc: '若不想早起外出排隊，直接下樓用餐最省力。'
+  },
+  foguangshan: {
+    id: 'foguangshan', name: '佛光山佛陀紀念館', cat: '景點', area: '高雄大樹區統嶺路1號',
+    lat: 22.75495, lng: 120.44739, gm: '佛光山佛陀紀念館 高雄市大樹區統嶺路1號',
+    c1: '#F8EFE0', c2: '#9E7328', icon: 'temple',
+    desc: '長廊遮蔭、主館冷氣足且有電梯，慣例週二休館。'
+  },
+  yangbaobao: {
+    id: 'yangbaobao', name: '北平楊寶寶蒸餃旗艦店', cat: '午餐', area: '高雄楠梓區朝新路20號',
+    lat: 22.72328, lng: 120.32731, gm: '北平楊寶寶蒸餃旗艦店 高雄市楠梓區朝新路20號',
+    c1: '#F5E9DD', c2: '#B05633', icon: 'dumpling',
+    desc: '旗艦店空間寬敞，正午尖峰常需候位。',
+    menu: [
+      { tag: '必點', cls: '', dish: '豬肉＋牛肉蒸餃、牛肉捲餅', note: '皮薄多汁' },
+      { tag: '清爽', cls: 'light', dish: '酸辣湯與涼拌小菜', note: '解膩均衡' }
+    ]
+  },
+  qiaotou: {
+    id: 'qiaotou', name: '橋頭糖廠', cat: '下午選項', area: '高雄橋頭區糖廠路24號',
+    lat: 22.75778, lng: 120.31417, gm: '橋頭糖廠 高雄市橋頭區糖廠路24號',
+    c1: '#E5EFE2', c2: '#46703B', icon: 'tree',
+    desc: '推薦順路吃冰散步，免門票平緩有樹蔭，長輩最輕鬆。'
+  },
+  tendrum: {
+    id: 'tendrum', name: '十鼓文創園區', cat: '下午選項', area: '仁德區文華路二段326號',
+    lat: 22.93836, lng: 120.22962, gm: '十鼓文創園區 仁德區文華路二段326號',
+    c1: '#EFE5DF', c2: '#7D4132', icon: 'drum',
+    desc: '階梯較多且需購票入園，請看爸媽當天體力再決定。'
+  },
+  hotel_pm: {
+    id: 'hotel_pm', name: '直接回煙波休息', cat: '下午選項', area: '中西區永福路一段269號',
+    lat: 22.98897, lng: 120.20003, gm: '煙波大飯店台南館 中西區永福路一段269號',
+    c1: '#DFE8EB', c2: '#234951', icon: 'hotel',
+    desc: '最省體力，直接回房吹冷氣歇腳。'
+  },
+  dapang: {
+    id: 'dapang', name: '大胖豬心', cat: '晚餐', area: '南區文南路339之1號',
+    lat: 22.98804, lng: 120.19008, gm: '大胖豬心 南區文南路339之1號',
+    c1: '#F6E6E0', c2: '#A84839', icon: 'pot',
+    desc: '在地人氣清燙內臟專門店，湯頭溫潤。',
+    menu: [
+      { tag: '必點', cls: '', dish: '豬心冬粉清湯', note: '現煮滑嫩無腥味' },
+      { tag: '分食', cls: 'share', dish: '麻油腰子／綜合內臟、蒜頭豬腳＋燙青菜', note: '暖身均衡' }
+    ]
+  },
+  shrimp_rice: {
+    id: 'shrimp_rice', name: '矮仔成蝦仁飯', cat: '早餐選項', area: '中西區海安路一段66號',
+    lat: 22.98898, lng: 120.19523, gm: '矮仔成蝦仁飯 中西區海安路一段66號',
+    c1: '#F7ECE0', c2: '#B86A2E', icon: 'shrimp',
+    desc: '距煙波步行 600 m；招牌炊飯拌鴨蛋黃。',
+    menu: [
+      { tag: '必點', cls: '', dish: '招牌蝦仁飯＋半熟煎鴨蛋', note: '濕潤鮮香' },
+      { tag: '清爽', cls: 'light', dish: '鴨蛋湯、青菜', note: '清鮮配飯' }
+    ]
+  },
+  rest_am: {
+    id: 'rest_am', name: '煙波慢步調整理・11:00 前退房', cat: '上午安排', area: '中西區永福路一段269號',
+    lat: 22.98897, lng: 120.20003, gm: '煙波大飯店台南館 中西區永福路一段269號',
+    c1: '#DFE8EB', c2: '#234951', icon: 'hotel',
+    desc: '預設留白休息，悠閒打包戰利品。'
+  },
+  market: {
+    id: 'market', name: '順逛水仙宮市場買伴手禮', cat: '上午選項', area: '中西區民權路三段一帶',
+    lat: 22.99652, lng: 120.19849, gm: '水仙宮市場 中西區民權路三段',
+    c1: '#EBF0E0', c2: '#5D703B', icon: 'shop',
+    desc: '若早上有精神可快逛早市買當季水果與伴手禮。'
+  }
+};
+
+/* Day 1 午餐選項列表（完整 12 間） */
+const D1_LUNCH_OPTS = [
+  { val: 'ayu', label: '阿裕牛肉（崑崙店）', d1Dist: 5.3, d1Min: 10, d2Dist: 6.4, d2Min: 8, origClosed: false, weekClosed: true },
+  { val: 'asha', label: 'A SHA 三井店（對調）', d1Dist: 0.8, d1Min: 4, d2Dist: 9.9, d2Min: 12, origClosed: false, weekClosed: false },
+  { val: 'liujiazhuang', label: '劉家莊牛肉爐', d1Dist: 18.4, d1Min: 20, d2Dist: 16.6, d2Min: 16, origClosed: false, weekClosed: false },
+  { val: 'lai', label: '徠 台灣新知味', d1Dist: 5.8, d1Min: 10, d2Dist: 10.2, d2Min: 13, origClosed: false, weekClosed: false },
+  { val: 'unagi', label: '大江戶町鰻屋', d1Dist: 0.8, d1Min: 4, d2Dist: 9.9, d2Min: 12, origClosed: false, weekClosed: false },
+  { val: 'december', label: '十二月粥品', d1Dist: 0.8, d1Min: 4, d2Dist: 9.9, d2Min: 12, origClosed: false, weekClosed: false },
+  { val: 'wenzhang', label: '文章牛肉湯東寧', d1Dist: 13.0, d1Min: 20, d2Dist: 7.7, d2Min: 18, origClosed: false, weekClosed: false },
+  { val: 'yige', label: '億哥牛肉湯', d1Dist: 12.6, d1Min: 18, d2Dist: 10.2, d2Min: 15, origClosed: false, weekClosed: false },
+  { val: 'xiaomu', label: '小牧鍋裕農店', d1Dist: 11.5, d1Min: 16, d2Dist: 9.1, d2Min: 12, origClosed: false, weekClosed: false },
+  { val: 'justcafe', label: 'Just Café 捷食藝', d1Dist: 10.9, d1Min: 16, d2Dist: 2.3, d2Min: 6, origClosed: false, weekClosed: false },
+  { val: 'amei', label: '阿美飯店', d1Dist: 14.5, d1Min: 30, d2Dist: 7.9, d2Min: 19, origClosed: false, weekClosed: false },
+  { val: 'xinxin', label: '欣欣餐廳（阿塗師）', d1Dist: 14.7, d1Min: 30, d2Dist: 8.0, d2Min: 19, origClosed: false, weekClosed: false }
+];
+
+/* 手帳明信片風 SVG 插畫庫 */
+function makePostcard(p) {
+  const icons = {
+    rail: `<rect x="44" y="42" width="112" height="54" rx="14" fill="#FFF" stroke="${p.c2}" stroke-width="4"/><rect x="58" y="54" width="26" height="18" rx="4" fill="${p.c1}"/><rect x="92" y="54" width="26" height="18" rx="4" fill="${p.c1}"/><rect x="126" y="54" width="18" height="18" rx="4" fill="${p.c1}"/><line x1="32" y1="106" x2="168" y2="106" stroke="${p.c2}" stroke-width="4" stroke-linecap="round"/>`,
+    pot: `<path d="M52 68h96l-8 38a14 14 0 0 1-14 11H74a14 14 0 0 1-14-11z" fill="#FFF" stroke="${p.c2}" stroke-width="4"/><ellipse cx="100" cy="68" rx="48" ry="11" fill="${p.c1}" stroke="${p.c2}" stroke-width="4"/><path d="M84 48q4-10 0-16M100 45q4-10 0-16M116 48q4-10 0-16" fill="none" stroke="${p.c2}" stroke-width="3.5" stroke-linecap="round"/>`,
+    bowl: `<path d="M46 66h108c0 30-22 50-54 50s-54-20-54-50z" fill="#FFF" stroke="${p.c2}" stroke-width="4"/><ellipse cx="100" cy="66" rx="54" ry="10" fill="${p.c1}" stroke="${p.c2}" stroke-width="4"/><line x1="118" y1="58" x2="148" y2="30" stroke="${p.c2}" stroke-width="4" stroke-linecap="round"/>`,
+    plate: `<ellipse cx="100" cy="78" rx="58" ry="26" fill="#FFF" stroke="${p.c2}" stroke-width="4"/><ellipse cx="100" cy="76" rx="36" ry="14" fill="${p.c1}" stroke="${p.c2}" stroke-width="3"/><circle cx="92" cy="74" r="5" fill="${p.c2}"/><circle cx="110" cy="78" r="4" fill="${p.c2}"/>`,
+    fish: `<path d="M42 74c20-26 60-28 84-2l26-18v40l-26-18c-24 26-64 24-84-2z" fill="#FFF" stroke="${p.c2}" stroke-width="4" stroke-linejoin="round"/><circle cx="68" cy="70" r="4" fill="${p.c2}"/>`,
+    wok: `<path d="M46 70h88c-4 28-22 42-44 42s-40-14-44-42z" fill="#FFF" stroke="${p.c2}" stroke-width="4"/><line x1="134" y1="74" x2="168" y2="54" stroke="${p.c2}" stroke-width="6" stroke-linecap="round"/>`,
+    noodle: `<path d="M48 70h104c-2 28-22 46-52 46s-50-18-52-46z" fill="#FFF" stroke="${p.c2}" stroke-width="4"/><path d="M68 68c8-16 20-16 24 0m4 0c8-16 20-16 24 0" fill="none" stroke="${p.c2}" stroke-width="3.5" stroke-linecap="round"/>`,
+    dumpling: `<path d="M52 94c0-28 22-46 48-46s48 18 48 46z" fill="#FFF" stroke="${p.c2}" stroke-width="4"/><path d="M78 55l22 14m22-14l-22 14m0-21v21" stroke="${p.c2}" stroke-width="3" stroke-linecap="round"/>`,
+    leaf: `<path d="M100 32c36 10 48 42 36 74-32 10-64-2-74-38 8-22 20-30 38-36z" fill="#FFF" stroke="${p.c2}" stroke-width="4"/>`,
+    shrimp: `<path d="M62 88c-8-26 10-48 40-46 22 2 34 16 32 32-2 10-12 16-22 12-8-3-8-14-18-14-10 0-14 10-20 18z" fill="#FFF" stroke="${p.c2}" stroke-width="4" stroke-linejoin="round"/>`,
+    feast: `<circle cx="100" cy="78" r="38" fill="#FFF" stroke="${p.c2}" stroke-width="4"/><circle cx="100" cy="78" r="24" fill="${p.c1}" stroke="${p.c2}" stroke-width="3"/><path d="M72 34h56" stroke="${p.c2}" stroke-width="4" stroke-linecap="round"/>`,
+    museum: `<path d="M40 60l60-28 60 28z" fill="#FFF" stroke="${p.c2}" stroke-width="4" stroke-linejoin="round"/><rect x="48" y="60" width="104" height="44" fill="#FFF" stroke="${p.c2}" stroke-width="4"/>`,
+    hotel: `<rect x="56" y="34" width="88" height="76" rx="6" fill="#FFF" stroke="${p.c2}" stroke-width="4"/><path d="M74 52h14v12H74zm38 0h14v12h-14zM74 74h14v12H74zm38 0h14v12h-14zM92 94h16v16H92z" fill="${p.c1}" stroke="${p.c2}" stroke-width="2.5"/>`,
+    temple: `<path d="M36 64c24-8 44-16 64-28 20 12 40 20 64 28z" fill="#FFF" stroke="${p.c2}" stroke-width="4" stroke-linejoin="round"/><rect x="58" y="64" width="84" height="42" fill="#FFF" stroke="${p.c2}" stroke-width="4"/>`,
+    fort: `<path d="M44 106V58h18v12h16V58h18v12h16V58h18v12h16V58h10v48z" fill="#FFF" stroke="${p.c2}" stroke-width="4" stroke-linejoin="round"/>`,
+    boat: `<path d="M42 86h116l-16 20H58z" fill="#FFF" stroke="${p.c2}" stroke-width="4" stroke-linejoin="round"/><path d="M68 86c0-26 16-40 32-40s32 14 32 40" fill="none" stroke="${p.c2}" stroke-width="4"/>`,
+    shop: `<rect x="56" y="42" width="88" height="66" rx="6" fill="#FFF" stroke="${p.c2}" stroke-width="4"/><path d="M48 56h104l-10-16H58z" fill="${p.c1}" stroke="${p.c2}" stroke-width="4"/>`,
+    water: `<path d="M36 66q16-14 32 0t32 0 32 0 32 0M36 86q16-14 32 0t32 0 32 0 32 0" fill="none" stroke="${p.c2}" stroke-width="4.5" stroke-linecap="round"/>`,
+    tree: `<circle cx="100" cy="60" r="28" fill="#FFF" stroke="${p.c2}" stroke-width="4"/><line x1="100" y1="88" x2="100" y2="112" stroke="${p.c2}" stroke-width="6" stroke-linecap="round"/>`,
+    drum: `<ellipse cx="100" cy="74" rx="44" ry="30" fill="#FFF" stroke="${p.c2}" stroke-width="4"/><circle cx="100" cy="74" r="14" fill="${p.c1}" stroke="${p.c2}" stroke-width="3"/>`
+  };
+  return `<svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="g_${p.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${p.c1}"/><stop offset="100%" stop-color="#FFF"/></linearGradient></defs>
+    <rect width="200" height="150" fill="url(#g_${p.id})"/>
+    ${icons[p.icon] || icons.museum}
+    <text x="100" y="136" text-anchor="middle" font-size="11" font-weight="700" fill="${p.c2}" opacity="0.9">${p.cat}</text>
+  </svg>`;
+}
+
+/* 動態交通時間／距離加總 */
+function calcTotals(legs) {
+  const t = { drive: 0, walk: 0, taxi: 0, km: 0 };
+  legs.forEach(l => {
+    t[l.mode] = (t[l.mode] || 0) + (l.min || 0);
+    t.km += (l.km || 0);
+  });
+  return t;
+}
+function formatTotalBadge(legs) {
+  const t = calcTotals(legs);
+  const parts = [];
+  if (t.drive > 0) parts.push(`<span class="tb-drive">🚗 ${t.drive}分</span>`);
+  if (t.walk > 0) parts.push(`<span class="tb-walk">🚶 ${t.walk}分</span>`);
+  if (t.taxi > 0) parts.push(`<span class="tb-taxi">🚕 ${t.taxi}分</span>`);
+  return `<span class="total-badge">共約 ${parts.join(' · ')}（${Math.round(t.km * 10) / 10} km）</span>`;
+}
+function formatTotalPlain(legs) {
+  const t = calcTotals(legs);
+  const parts = [];
+  if (t.drive > 0) parts.push(`🚗 ${t.drive}分`);
+  if (t.walk > 0) parts.push(`🚶 ${t.walk}分`);
+  if (t.taxi > 0) parts.push(`🚕 ${t.taxi}分`);
+  return parts.join('・') + `（${Math.round(t.km * 10) / 10} km）`;
+}
+
+/* 核心：純 SVG 等比例投影路線縮圖（cos(22.9°) 校正 + 兩輪防重疊碰撞演算法 + 牽引線） */
+function renderRouteMap(dayKey, title, stops, legs) {
+  const W = 420, H = 370, pad = 48;
+  const cosLat = Math.cos(22.9 * Math.PI / 180);
+
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  stops.forEach(s => {
+    const x = s.p.lng * cosLat, y = s.p.lat;
+    if (x < minX) minX = x; if (x > maxX) maxX = x;
+    if (y < minY) minY = y; if (y > maxY) maxY = y;
+  });
+  if (maxX - minX < 0.008) { const c = (minX + maxX) / 2; minX = c - 0.004; maxX = c + 0.004; }
+  if (maxY - minY < 0.008) { const c = (minY + maxY) / 2; minY = c - 0.004; maxY = c + 0.004; }
+
+  const scale = Math.min((W - pad * 2) / (maxX - minX), (H - pad * 2) / (maxY - minY));
+  const ox = (W - (maxX - minX) * scale) / 2;
+  const oy = (H - (maxY - minY) * scale) / 2;
+  const rawProj = (lat, lng) => [
+    Math.round((ox + (lng * cosLat - minX) * scale) * 10) / 10,
+    Math.round((H - (oy + (lat - minY) * scale)) * 10) / 10
+  ];
+
+  // 重疊座標微調（如煙波起終點、水仙宮與黃家隔壁）
+  const coords = stops.map((s, i) => {
+    let [x, y] = rawProj(s.p.lat, s.p.lng);
+    for (let j = 0; j < i; j++) {
+      const [px, py] = rawProj(stops[j].p.lat, stops[j].p.lng);
+      if (Math.hypot(x - px, y - py) < 18) {
+        const ang = (i * 1.65) % (Math.PI * 2);
+        x = Math.max(24, Math.min(W - 24, x + Math.cos(ang) * 17));
+        y = Math.max(24, Math.min(H - 28, y + Math.sin(ang) * 17));
+      }
+    }
+    return [x, y];
+  });
+
+  const segLines = [];
+  const pills = [];
+  legs.forEach((leg, i) => {
+    const a = coords[i], b = coords[i + 1];
+    if (!a || !b) return;
+    const dx = b[0] - a[0], dy = b[1] - a[1];
+    const len = Math.hypot(dx, dy);
+    const meta = MODE_META[leg.mode] || MODE_META.drive;
+    const segId = `${dayKey}-seg-${i}`;
+    segLines.push({ segId, i, a, b, len, leg, meta, fromDom: stops[i].domId, toDom: stops[i + 1].domId });
+
+    if (len >= 38) {
+      const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+      const nx = -dy / len, ny = dx / len;
+      const sign = i % 2 === 0 ? 1 : -1;
+      const text = `${meta.icon} ${leg.minText}`;
+      const pw = Math.max(50, text.length * 9 + 14);
+      const ph = 18;
+      pills.push({
+        segId, mx, my, pw, ph, text, meta,
+        x: mx + nx * 13 * sign,
+        y: my + ny * 13 * sign,
+        fromDom: stops[i].domId, toDom: stops[i + 1].domId
+      });
+    }
+  });
+
+  // 兩輪碰撞偵測與防重疊位移
+  for (let round = 0; round < 2; round++) {
+    pills.forEach(pl => {
+      coords.forEach(([px, py]) => {
+        const dx = pl.x - px, dy = pl.y - py;
+        const minXGap = pl.pw / 2 + 15, minYGap = pl.ph / 2 + 15;
+        if (Math.abs(dx) < minXGap && Math.abs(dy) < minYGap) {
+          pl.x += (dx >= 0 ? 1 : -1) * (minXGap - Math.abs(dx)) * 0.45;
+          pl.y += (dy >= 0 ? 1 : -1) * (minYGap - Math.abs(dy)) * 0.9;
+        }
+      });
+    });
+    for (let i = 0; i < pills.length; i++) {
+      for (let j = i + 1; j < pills.length; j++) {
+        const p1 = pills[i], p2 = pills[j];
+        const ovX = (p1.pw + p2.pw) / 2 + 6 - Math.abs(p1.x - p2.x);
+        const ovY = (p1.ph + p2.ph) / 2 + 5 - Math.abs(p1.y - p2.y);
+        if (ovX > 0 && ovY > 0) {
+          const dir = p1.y <= p2.y ? -1 : 1;
+          p1.y += dir * (ovY / 2 + 2);
+          p2.y -= dir * (ovY / 2 + 2);
+        }
+      }
+    }
+    pills.forEach(pl => {
+      pl.x = Math.max(pl.pw / 2 + 6, Math.min(W - pl.pw / 2 - 6, pl.x));
+      pl.y = Math.max(pl.ph / 2 + 6, Math.min(H - pl.ph / 2 - 22, pl.y));
+    });
+  }
+
+  const cx = coords.reduce((a, c) => a + c[0], 0) / coords.length;
+  const cy = coords.reduce((a, c) => a + c[1], 0) / coords.length;
+  const hull = [...coords].sort((a, b) => Math.atan2(a[1] - cy, a[0] - cx) - Math.atan2(b[1] - cy, b[0] - cx));
+  const polyStr = hull.map(c => c.join(',')).join(' ');
+
+  return `
+    <div class="map-card">
+      <div class="map-head">
+        <h4>🗺️ ${title}</h4>
+        ${formatTotalBadge(legs)}
+      </div>
+      <div class="mode-legend">
+        <span class="ml-chip ml-drive">🚗 開車（紅實線）</span>
+        <span class="ml-chip ml-walk">🚶 步行（青虛線）</span>
+        <span class="ml-chip ml-taxi">🚕 計程車（紫點線）</span>
+      </div>
+
+      <svg class="map-svg" viewBox="0 0 ${W} ${H}">
+        <defs>
+          <pattern id="grid_${dayKey}" width="32" height="32" patternUnits="userSpaceOnUse">
+            <path d="M32 0H0v32" fill="none" stroke="#E5DDD0" stroke-width="0.8"/>
+          </pattern>
+          <marker id="arr_drive_${dayKey}" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,1 L6,3.5 L0,6 Z" fill="#B84A39"/>
+          </marker>
+          <marker id="arr_walk_${dayKey}" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,1 L6,3.5 L0,6 Z" fill="#2B626B"/>
+          </marker>
+          <marker id="arr_taxi_${dayKey}" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,1 L6,3.5 L0,6 Z" fill="#6D4C91"/>
+          </marker>
+        </defs>
+        <rect width="${W}" height="${H}" fill="url(#grid_${dayKey})"/>
+        <g transform="translate(${W - 24}, 24)">
+          <circle r="12" fill="#FFF" stroke="#D7CCB9"/>
+          <path d="M0 -8 L3.5 4 L0 1.5 L-3.5 4 Z" fill="#B84A39"/>
+          <text y="9.5" text-anchor="middle" font-size="5.5" fill="#6A6258" font-weight="700">N</text>
+        </g>
+        ${coords.length >= 3 ? `<polygon points="${polyStr}" fill="#B07E2C" opacity="0.06" stroke="#B07E2C" stroke-width="1" stroke-dasharray="4 4"/>` : ''}
+        ${segLines.map(s => {
+          const shrink = 13;
+          const x2 = s.len > shrink * 2 ? s.b[0] - (s.b[0] - s.a[0]) / s.len * shrink : s.b[0];
+          const y2 = s.len > shrink * 2 ? s.b[1] - (s.b[1] - s.a[1]) / s.len * shrink : s.b[1];
+          return `<line class="seg-line" data-seg="${s.segId}" x1="${s.a[0]}" y1="${s.a[1]}" x2="${x2}" y2="${y2}"
+            stroke="${s.meta.color}" stroke-width="${s.meta.strokeW}"
+            ${s.meta.dash !== 'none' ? `stroke-dasharray="${s.meta.dash}"` : ''}
+            stroke-linecap="round" opacity="0.86" marker-end="url(#arr_${s.leg.mode}_${dayKey})"
+            onmouseenter="hlSeg('${s.segId}','${s.fromDom}','${s.toDom}',true)"
+            onmouseleave="hlSeg('${s.segId}','${s.fromDom}','${s.toDom}',false)"
+            onclick="jumpToStop('${s.toDom}')"/>`;
+        }).join('')}
+        ${pills.map(pl => Math.hypot(pl.x - pl.mx, pl.y - pl.my) > 13
+          ? `<line x1="${pl.mx}" y1="${pl.my}" x2="${pl.x}" y2="${pl.y}" stroke="#9E9589" stroke-width="0.9" stroke-dasharray="2 2"/>`
+          : '').join('')}
+        ${stops.map((s, i) => {
+          const [x, y] = coords[i];
+          const fill = s.isOpt ? '#2B626B' : '#B84A39';
+          return `<g class="map-pin" data-target="${s.domId}"
+            onclick="jumpToStop('${s.domId}')"
+            onmouseenter="hlStop('${s.domId}', true)"
+            onmouseleave="hlStop('${s.domId}', false)">
+            <circle cx="${x}" cy="${y}" r="11.5" fill="${fill}" stroke="#FFF" stroke-width="2.2"/>
+            <text x="${x}" y="${y + 3.8}" text-anchor="middle" fill="#FFF" font-size="10.5" font-weight="700">${i + 1}</text>
+          </g>`;
+        }).join('')}
+        ${pills.map(pl => `
+          <g class="seg-pill" data-seg="${pl.segId}"
+             onmouseenter="hlSeg('${pl.segId}','${pl.fromDom}','${pl.toDom}',true)"
+             onmouseleave="hlSeg('${pl.segId}','${pl.fromDom}','${pl.toDom}',false)"
+             onclick="jumpToStop('${pl.toDom}')">
+            <rect x="${pl.x - pl.pw / 2}" y="${pl.y - pl.ph / 2}" width="${pl.pw}" height="${pl.ph}" rx="9"
+                  fill="${pl.meta.bg}" stroke="${pl.meta.color}" stroke-width="1"/>
+            <text x="${pl.x}" y="${pl.y + 3.5}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${pl.meta.text}">${pl.text}</text>
+          </g>`).join('')}
+        <text x="${W / 2}" y="${H - 8}" text-anchor="middle" font-size="9.5" fill="#8A8073">cos(22.9°) 等比例校正｜時間與距離為參考估算</text>
+      </svg>
+
+      <!-- 正下方精簡分段交通・時間・距離條 -->
+      <div class="seg-strip">
+        ${segLines.map(s => {
+          const fShort = stops[s.i].p.name.replace(/（.*?）|\|.*$/g, '').slice(0, 6);
+          const tShort = stops[s.i + 1].p.name.replace(/（.*?）|\|.*$/g, '').slice(0, 6);
+          return `
+            <div class="seg-row" data-seg="${s.segId}"
+                 onmouseenter="hlSeg('${s.segId}','${s.fromDom}','${s.toDom}',true)"
+                 onmouseleave="hlSeg('${s.segId}','${s.fromDom}','${s.toDom}',false)"
+                 onclick="jumpToStop('${s.toDom}')">
+              <div class="seg-row-left">
+                <span class="seg-idx">${s.i + 1}→${s.i + 2}</span>
+                <span class="seg-name">${fShort} → ${tShort}</span>
+              </div>
+              <span class="seg-badge ${s.leg.mode}">${s.meta.icon} ${s.meta.label} · ${s.leg.minText} · ${s.leg.dist}</span>
+            </div>`;
+        }).join('')}
+      </div>
+      <div class="map-foot">點任一路段或編號，右側卡片將自動定位並高亮</div>
+    </div>
+  `;
+}
+
+function hlStop(domId, on) {
+  document.querySelectorAll(`[data-target="${domId}"], #${domId}`).forEach(el => el.classList.toggle('hl', on));
+}
+function hlSeg(segId, fromDom, toDom, on) {
+  document.querySelectorAll(`[data-seg="${segId}"]`).forEach(el => el.classList.toggle('hl', on));
+  if (fromDom) hlStop(fromDom, on);
+  if (toDom) hlStop(toDom, on);
+}
+function jumpToStop(domId) {
+  const el = document.getElementById(domId);
+  if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  hlStop(domId, true);
+  setTimeout(() => hlStop(domId, false), 1600);
+}
+
+/* 行程卡片 */
+function renderStopCard({ p, domId, numLabel, time, isOpt = false, active = true, warnText = '', isRedWarn = false, statusOverride = '' }) {
+  const custom = state.customImgs[p.id];
+  const imgInner = custom ? `<img src="${custom}" alt="${p.name}">` : makePostcard(p);
+  const gmUrl = gmapsPlaceUrl(`${p.name} ${p.area}`);
+  const menuHtml = p.menu ? `
+    <div class="menu-box">
+      <div class="menu-title">🍽️ 菜單推薦（4 位成人／長輩分食參考）</div>
+      <ul class="menu-list">
+        ${p.menu.map(m => `<li><span class="mtag ${m.cls}">${m.tag}</span><span class="dish">${m.dish}</span><span class="dish-note">— ${m.note}</span></li>`).join('')}
+      </ul>
+    </div>` : '';
+
+  return `
+    <div class="stop-card ${active ? '' : 'inactive'}" id="${domId}" data-target="${domId}">
+      <div class="thumb-col">
+        <a class="thumb-link" href="${gmUrl}" target="_blank" rel="noopener noreferrer" title="點圖開 Google Maps">
+          ${imgInner}
+          <span class="thumb-badge">點圖開 Google Maps ↗</span>
+        </a>
+        <div class="thumb-tools no-print">
+          <label title="上傳本機照片壓縮存入瀏覽器">換照片<input type="file" accept="image/*" onchange="uploadImg('${p.id}', this)"></label>
+          ${custom ? `<button type="button" onclick="resetImg('${p.id}')">還原插畫</button>` : ''}
+          <button type="button" onclick="copyText('${p.area}', '已複製地址')">複製地址</button>
+        </div>
+      </div>
+      <div>
+        <div class="stop-top">
+          ${numLabel ? `<span class="stop-num ${isOpt ? 'opt' : ''}">${numLabel}</span>` : ''}
+          <span class="stop-time">${time}</span>
+          <span class="stop-cat">${p.cat}</span>
+          ${statusOverride ? `<span class="stop-status closed">${statusOverride}</span>` : (isOpt ? `<span class="stop-status ${active ? '' : 'off'}">${active ? '已選入路線' : '備選未納入'}</span>` : '')}
+        </div>
+        <h3 class="stop-title">${p.name}</h3>
+        <div class="stop-addr">📍 ${p.area}｜<a href="${gmUrl}" target="_blank" rel="noopener noreferrer">Google Maps 評價・實景照・最新公休 ↗</a></div>
+        <p class="stop-desc">${p.desc}</p>
+        ${menuHtml}
+        ${warnText ? `<div class="warn-inline ${isRedWarn ? 'red' : ''}">${isRedWarn ? '🚫 ' : '⚠️ '}${warnText}</div>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function renderLeg(mode, dist, dur, note, fromPlace, toPlace, segId = '') {
+  const meta = MODE_META[mode] || MODE_META.drive;
+  const navBtn = (fromPlace && toPlace)
+    ? `<a class="btn btn-sm no-print" href="${gmapsRouteUrl([fromPlace.gm, toPlace.gm], meta.gm)}" target="_blank" rel="noopener noreferrer">此段導航 ↗</a>`
+    : '';
+  return `
+    <div class="leg ${mode}" ${segId ? `data-seg="${segId}"` : ''}>
+      <div class="leg-main">
+        <span class="leg-mode ${mode}">${meta.icon} ${meta.label}</span>
+        <span class="leg-stat">${dist}</span>
+        <span>·</span>
+        <span class="leg-stat">${dur}</span>
+        ${note ? `<span class="leg-note">｜${note}</span>` : ''}
+      </div>
+      ${navBtn}
+    </div>
+  `;
+}
+
+function renderMultiGroup(label, stateKey, options, cardsHtml) {
+  return `
+    <div class="slot-group multi">
+      <div class="slot-group-head">
+        <div class="slot-group-label">🎯 ${label}</div>
+        <div class="opt-pills no-print">
+          ${options.map(o => `<button type="button" class="opt-pill ${state[stateKey] === o.val ? 'active' : ''} ${o.closed ? 'closed-tag' : ''}" onclick="setOpt('${stateKey}', '${o.val}')">${o.label}</button>`).join('')}
+        </div>
+      </div>
+      ${cardsHtml}
+    </div>
+  `;
+}
+
+/* ==================== 動態路線與分段計算 ==================== */
+function getDay1Data() {
+  const lOpt = D1_LUNCH_OPTS.find(o => o.val === state.d1_lunch) || D1_LUNCH_OPTS[0];
+  const lPlace = PLACES[lOpt.val] || PLACES.ayu;
+  const caiOn = state.d1_dinner === 'both' || state.d1_dinner === 'cai';
+  const awenOn = state.d1_dinner === 'both' || state.d1_dinner === 'awen';
+  const stops = [
+    { p: PLACES.hsr_tn, domId: 'd1-hsr', isOpt: false },
+    { p: lPlace, domId: 'd1-lunch', isOpt: true },
+    { p: PLACES.chimei, domId: 'd1-chimei', isOpt: false },
+    { p: PLACES.lakeshore, domId: 'd1-hotel', isOpt: false },
+    ...(caiOn ? [{ p: PLACES.cai, domId: 'd1-cai', isOpt: true }] : []),
+    ...(awenOn ? [{ p: PLACES.awen, domId: 'd1-awen', isOpt: true }] : []),
+    { p: PLACES.lakeshore, domId: 'd1-hotel-end', isOpt: false }
+  ];
+  const legs = [
+    { mode: 'drive', min: lOpt.d1Min, minText: lOpt.d1Min + '分', dist: lOpt.d1Dist + ' km', km: lOpt.d1Dist },
+    { mode: 'drive', min: lOpt.d2Min, minText: lOpt.d2Min + '分', dist: lOpt.d2Dist + ' km', km: lOpt.d2Dist },
+    { mode: 'drive', min: 20, minText: '20分', dist: '7.3 km', km: 7.3 },
+    caiOn ? { mode: 'walk', min: 7, minText: '7分', dist: '500 m', km: 0.5 } : { mode: 'walk', min: 8, minText: '8分', dist: '550 m', km: 0.55 },
+    ...(caiOn && awenOn ? [{ mode: 'walk', min: 1, minText: '1分', dist: '63 m', km: 0.06 }] : []),
+    awenOn ? { mode: 'walk', min: 8, minText: '8分', dist: '550 m', km: 0.55 } : { mode: 'walk', min: 7, minText: '7分', dist: '500 m', km: 0.5 }
+  ];
+  return { stops, legs, lOpt, lPlace, caiOn, awenOn };
+}
+
+function getDay2Data() {
+  const shOn = state.d2_dinner === 'both' || state.d2_dinner === 'shuixian';
+  const huOn = state.d2_dinner === 'both' || state.d2_dinner === 'huang';
+  const stops = [
+    { p: PLACES.lakeshore, domId: 'd2-h0', isOpt: false },
+    { p: PLACES.axing, domId: 'd2-axing', isOpt: false },
+    { p: PLACES.sicao, domId: 'd2-sicao', isOpt: false },
+    { p: PLACES.luermen, domId: 'd2-luermen', isOpt: false },
+    { p: PLACES.pinniu, domId: 'd2-pinniu', isOpt: false },
+    { p: PLACES.anping_fort, domId: 'd2-fort', isOpt: false },
+    { p: PLACES.lakeshore, domId: 'd2-hotel', isOpt: false },
+    ...(shOn ? [{ p: PLACES.shuixian, domId: 'd2-shuixian', isOpt: true }] : []),
+    ...(huOn ? [{ p: PLACES.huang, domId: 'd2-huang', isOpt: true }] : []),
+    { p: PLACES.lakeshore, domId: 'd2-end', isOpt: false }
+  ];
+  const legs = [
+    { mode: 'drive', min: 10, minText: '10分', dist: '2.8 km', km: 2.8 },
+    { mode: 'drive', min: 19, minText: '19分', dist: '9.3 km', km: 9.3 },
+    { mode: 'drive', min: 14, minText: '14分', dist: '6.7 km', km: 6.7 },
+    { mode: 'drive', min: 19, minText: '19分', dist: '9.9 km', km: 9.9 },
+    { mode: 'drive', min: 17, minText: '17分', dist: '7.9 km', km: 7.9 },
+    { mode: 'drive', min: 17, minText: '17分', dist: '5.0 km', km: 5.0 },
+    { mode: 'walk',  min: 17, minText: '17分', dist: '1.1 km', km: 1.1 },
+    ...(shOn && huOn ? [{ mode: 'walk', min: 0, minText: '0分', dist: '隔壁', km: 0 }] : []),
+    { mode: 'walk',  min: 17, minText: '17分', dist: '1.1 km', km: 1.1 }
+  ];
+  return { stops, legs, shOn, huOn };
+}
+
+function getDay3Data() {
+  const guoOn = state.d3_bfast === 'both' || state.d3_bfast === 'guo';
+  const ywOn = state.d3_bfast === 'both' || state.d3_bfast === 'yiwei';
+  const stops = [
+    { p: PLACES.lakeshore, domId: 'd3-h0', isOpt: false },
+    ...(guoOn ? [{ p: PLACES.guo, domId: 'd3-guo', isOpt: true }] : []),
+    ...(ywOn ? [{ p: PLACES.yiwei, domId: 'd3-yiwei', isOpt: true }] : []),
+    { p: PLACES.chihkan, domId: 'd3-chihkan', isOpt: false },
+    { p: PLACES.wumiao, domId: 'd3-wumiao', isOpt: false },
+    { p: PLACES.duxiaoyue, domId: 'd3-du', isOpt: false },
+    { p: PLACES.tiantan, domId: 'd3-tiantan', isOpt: false },
+    { p: PLACES.confucius, domId: 'd3-conf', isOpt: false },
+    { p: PLACES.hayashi, domId: 'd3-hayashi', isOpt: false },
+    ...(state.d3_museum ? [{ p: PLACES.artmuseum, domId: 'd3-museum', isOpt: true }] : []),
+    { p: PLACES.lakeshore, domId: 'd3-rest', isOpt: false },
+    { p: PLACES.yiqi, domId: 'd3-yiqi', isOpt: false },
+    ...(state.d3_thespring ? [{ p: PLACES.thespring, domId: 'd3-spring', isOpt: true }] : []),
+    { p: PLACES.lakeshore, domId: 'd3-end', isOpt: false }
+  ];
+  const legs = [
+    guoOn ? { mode: 'walk', min: 6, minText: '6分', dist: '400 m', km: 0.4 } : { mode: 'walk', min: 13, minText: '13分', dist: '950 m', km: 0.95 },
+    ...(guoOn && ywOn ? [{ mode: 'walk', min: 13, minText: '13分', dist: '900 m', km: 0.9 }] : []),
+    ywOn ? { mode: 'walk', min: 8, minText: '8分', dist: '500 m', km: 0.5 } : { mode: 'walk', min: 12, minText: '12分', dist: '850 m', km: 0.85 },
+    { mode: 'walk', min: 2, minText: '2分', dist: '170 m', km: 0.17 },
+    { mode: 'walk', min: 2, minText: '2分', dist: '130 m', km: 0.13 },
+    { mode: 'walk', min: 9, minText: '9分', dist: '550 m', km: 0.55 },
+    { mode: 'walk', min: 9, minText: '9分', dist: '600 m', km: 0.6 },
+    { mode: 'walk', min: 7, minText: '7分', dist: '500 m', km: 0.5 },
+    ...(state.d3_museum
+      ? [{ mode: 'walk', min: 4, minText: '4分', dist: '300 m', km: 0.3 }, { mode: 'walk', min: 2, minText: '2分', dist: '150 m', km: 0.15 }]
+      : [{ mode: 'walk', min: 8, minText: '8分', dist: '600 m', km: 0.6 }]),
+    { mode: 'walk', min: 18, minText: '18分', dist: '1.3 km', km: 1.3 },
+    ...(state.d3_thespring
+      ? [{ mode: 'walk', min: 5, minText: '5分', dist: '350 m', km: 0.35 }, { mode: 'walk', min: 14, minText: '14分', dist: '1.0 km', km: 1.0 }]
+      : [{ mode: 'walk', min: 18, minText: '18分', dist: '1.3 km', km: 1.3 }])
+  ];
+  return { stops, legs, guoOn, ywOn };
+}
+
+function getDay4Data() {
+  const poOn = state.d4_bfast === 'both' || state.d4_bfast === 'porridge';
+  const muOn = state.d4_bfast === 'both' || state.d4_bfast === 'mutton';
+  const hoOn = state.d4_bfast === 'hotel';
+  const pmPlace = state.d4_pm === 'qiaotou' ? PLACES.qiaotou : state.d4_pm === 'tendrum' ? PLACES.tendrum : null;
+  const stops = [
+    { p: PLACES.lakeshore, domId: 'd4-h0', isOpt: false },
+    ...(poOn ? [{ p: PLACES.porridge, domId: 'd4-po', isOpt: true }] : []),
+    ...(muOn ? [{ p: PLACES.mutton, domId: 'd4-mu', isOpt: true }] : []),
+    { p: PLACES.foguangshan, domId: 'd4-fg', isOpt: false },
+    { p: PLACES.yangbaobao, domId: 'd4-yb', isOpt: false },
+    ...(pmPlace ? [{ p: pmPlace, domId: 'd4-pm-' + state.d4_pm, isOpt: true }] : []),
+    { p: PLACES.lakeshore, domId: 'd4-rest', isOpt: false },
+    { p: PLACES.dapang, domId: 'd4-dp', isOpt: false },
+    { p: PLACES.lakeshore, domId: 'd4-end', isOpt: false }
+  ];
+  const legs = [
+    ...(poOn ? [{ mode: 'walk', min: 12, minText: '12分', dist: '800 m', km: 0.8 }] : []),
+    ...(poOn && muOn ? [{ mode: 'walk', min: 4, minText: '4分', dist: '250 m', km: 0.25 }] : (!poOn && muOn ? [{ mode: 'walk', min: 10, minText: '10分', dist: '700 m', km: 0.7 }] : [])),
+    { mode: 'drive', min: 55, minText: '55分', dist: '59.7 km', km: 59.7 },
+    { mode: 'drive', min: 31, minText: '31分', dist: '32.6 km', km: 32.6 },
+    ...(state.d4_pm === 'qiaotou'
+      ? [{ mode: 'drive', min: 15, minText: '15分', dist: '5.3 km', km: 5.3 }, { mode: 'drive', min: 49, minText: '49分', dist: '37 km', km: 37 }]
+      : state.d4_pm === 'tendrum'
+        ? [{ mode: 'drive', min: 40, minText: '40分', dist: '32 km', km: 32 }, { mode: 'drive', min: 21, minText: '21分', dist: '7.4 km', km: 7.4 }]
+        : [{ mode: 'drive', min: 52, minText: '52分', dist: '40.1 km', km: 40.1 }]),
+    { mode: 'taxi', min: 6, minText: '6分', dist: '1.3 km', km: 1.3 },
+    { mode: 'taxi', min: 6, minText: '6分', dist: '1.3 km', km: 1.3 }
+  ];
+  return { stops, legs, poOn, muOn, hoOn, pmPlace };
+}
+
+function getDay5Data() {
+  const isSwapAyu = state.dateMode === 'weekday' && state.d1_lunch === 'asha';
+  const lunchPlace = isSwapAyu ? PLACES.ayu : PLACES.asha;
+  const shOn = state.d5_bfast === 'shrimp';
+  const mkOn = state.d5_am === 'market';
+  const stops = [
+    { p: PLACES.lakeshore, domId: 'd5-h0', isOpt: false },
+    ...(shOn ? [{ p: PLACES.shrimp_rice, domId: 'd5-sr', isOpt: true }] : []),
+    ...(mkOn ? [{ p: PLACES.market, domId: 'd5-mk', isOpt: true }] : []),
+    { p: lunchPlace, domId: 'd5-lunch', isOpt: false },
+    { p: PLACES.hsr_tn, domId: 'd5-hsr', isOpt: false }
+  ];
+  const legs = [
+    ...(shOn ? [{ mode: 'walk', min: 8, minText: '8分', dist: '600 m', km: 0.6 }] : []),
+    ...(mkOn ? [{ mode: 'walk', min: 17, minText: '17分', dist: '1.1 km', km: 1.1 }] : []),
+    isSwapAyu
+      ? { mode: 'drive', min: 22, minText: '22分', dist: '14.5 km', km: 14.5 }
+      : { mode: 'drive', min: 28, minText: '28分', dist: '18.4 km', km: 18.4 },
+    isSwapAyu
+      ? { mode: 'drive', min: 10, minText: '10分', dist: '5.3 km', km: 5.3 }
+      : { mode: 'walk', min: 6, minText: '6分', dist: '站前廣場', km: 0.4 }
+  ];
+  return { stops, legs, shOn, mkOn, isSwapAyu, lunchPlace };
+}
+
+/* ==================== 頁面建構 ==================== */
+function buildDay1() {
+  const dt = getDates();
+  const isWeek = state.dateMode === 'weekday';
+  const { stops, legs, lOpt, lPlace, caiOn, awenOn } = getDay1Data();
+  const driveRoute = gmapsRouteUrl([PLACES.hsr_tn.gm, lPlace.gm, PLACES.chimei.gm, PLACES.lakeshore.gm], 'driving');
+  const walkTargets = [PLACES.lakeshore.gm, ...(caiOn ? [PLACES.cai.gm] : []), ...(awenOn ? [PLACES.awen.gm] : [])];
+  const walkRoute = gmapsRouteUrl(walkTargets, 'walking');
+
+  const d1LunchCard = renderStopCard({
+    p: lPlace, domId: 'd1-lunch', numLabel: '2', time: '11:30–13:00', isOpt: true, active: true,
+    statusOverride: (isWeek && lOpt.val === 'ayu') ? '週一公休' : '',
+    isRedWarn: isWeek && lOpt.val === 'ayu',
+    warnText: (isWeek && lOpt.val === 'ayu')
+      ? '1/4 為週一，阿裕牛肉涮涮鍋（崑崙店）公休！建議點上方切換為「A SHA 三井店（對調）」或其他週一營業選項。'
+      : (isWeek && lOpt.val === 'asha' ? '已啟用對調模式：Day 1 週一先吃 A SHA 三井店，Day 5（1/8 五）午餐自動改吃阿裕牛肉！' : '')
+  });
+
+  const d1DinnerCards =
+    renderStopCard({ p: PLACES.cai, domId: 'd1-cai', numLabel: caiOn ? stops.findIndex(s => s.domId === 'd1-cai') + 1 : '', time: '18:00–19:00', isOpt: true, active: caiOn }) +
+    renderStopCard({ p: PLACES.awen, domId: 'd1-awen', numLabel: awenOn ? stops.findIndex(s => s.domId === 'd1-awen') + 1 : '', time: '18:00–19:00', isOpt: true, active: awenOn });
+
+  return `
+    <div class="day-header">
+      <div class="day-header-top">
+        <div>
+          <h2 class="day-title"><span class="day-badge">DAY 1</span>${dt.d1} 高鐵台南取車 ➔ 午餐 ➔ 奇美 ➔ 煙波＆保安路</h2>
+          <div class="day-meta">${formatTotalBadge(legs)}<span><b>住宿</b>：煙波大飯店台南館（四晚連住・含早不吃）</span></div>
+        </div>
+      </div>
+      ${isWeek ? `<div class="alert-box" style="margin:10px 0 0;">黃燈提示：<strong>1/4（週一）</strong>為台南小吃常見公休日，且連假後開工首日車潮略增；晚餐「蔡三毛」與「阿文米粿」請出發前覆核當日營業公告。</div>` : ''}
+      <div class="route-btns">
+        <a class="btn btn-teal" href="${driveRoute}" target="_blank" rel="noopener noreferrer">🚗 白天開車路線（4 站）↗</a>
+        <a class="btn btn-teal" href="${walkRoute}" target="_blank" rel="noopener noreferrer">🚶 晚間保安路步行（${walkTargets.length} 站）↗</a>
+      </div>
+    </div>
+    <div class="day-grid">
+      <div class="map-col">${renderRouteMap('d1', 'Day 1 路線移動縮圖', stops, legs)}</div>
+      <div>
+        ${renderStopCard({ p: PLACES.hsr_tn, domId: 'd1-hsr', numLabel: '1', time: '約 10:00', warnText: '高鐵台南站直接取車；提前確認備用鑰匙交接。' })}
+        ${renderLeg('drive', `${lOpt.d1Dist} km`, `約 ${lOpt.d1Min} 分鐘`, '取車出發往午餐', PLACES.hsr_tn, lPlace, 'd1-seg-0')}
+        ${renderMultiGroup('Day 1 午餐選項（共 12 間，即時切換重算距離與地圖）', 'd1_lunch',
+          D1_LUNCH_OPTS.map(o => ({ val: o.val, label: (isWeek && o.weekClosed) ? o.label + ' [休]' : o.label, closed: isWeek && o.weekClosed })),
+          d1LunchCard
+        )}
+        ${renderLeg('drive', `${lOpt.d2Dist} km`, `約 ${lOpt.d2Min} 分鐘`, '前往奇美博物館', lPlace, PLACES.chimei, 'd1-seg-1')}
+        ${renderStopCard({ p: PLACES.chimei, domId: 'd1-chimei', numLabel: '3', time: '13:30–16:15', warnText: '週三休館；週一與週四皆正常開館。' })}
+        ${renderLeg('drive', '7.3 km', '約 20 分鐘', '進市區停煙波地下停車場', PLACES.chimei, PLACES.lakeshore, 'd1-seg-2')}
+        ${renderStopCard({ p: PLACES.lakeshore, domId: 'd1-hotel', numLabel: '4', time: '16:45 Check-in' })}
+        ${renderLeg('walk', caiOn ? '500 m' : '550 m', caiOn ? '7 分鐘' : '8 分鐘', '兩店同在保安路相距僅 63 m（步行 1 分）', PLACES.lakeshore, caiOn ? PLACES.cai : PLACES.awen, 'd1-seg-3')}
+        ${renderMultiGroup('Day 1 晚餐多選項（保安路）', 'd1_dinner', [
+          { val: 'both', label: '兩間分食（推薦）' },
+          { val: 'cai', label: '只吃 蔡三毛' },
+          { val: 'awen', label: '只吃 阿文米粿' }
+        ], d1DinnerCards)}
+        ${renderLeg('walk', awenOn ? '550 m' : '500 m', awenOn ? '8 分鐘' : '7 分鐘', '吃飽散步回煙波休息', awenOn ? PLACES.awen : PLACES.cai, PLACES.lakeshore)}
+      </div>
+    </div>
+  `;
+}
+
+function buildDay2() {
+  const dt = getDates();
+  const isWeek = state.dateMode === 'weekday';
+  const { stops, legs, shOn, huOn } = getDay2Data();
+  const amRoute = gmapsRouteUrl([PLACES.lakeshore.gm, PLACES.axing.gm, PLACES.sicao.gm, PLACES.luermen.gm], 'driving');
+  const pmRoute = gmapsRouteUrl([PLACES.luermen.gm, PLACES.pinniu.gm, PLACES.anping_fort.gm, PLACES.lakeshore.gm], 'driving');
+  const dnRoute = gmapsRouteUrl([PLACES.lakeshore.gm, ...(shOn ? [PLACES.shuixian.gm] : []), ...(huOn ? [PLACES.huang.gm] : [])], 'walking');
+
+  const d2Cards =
+    renderStopCard({ p: PLACES.shuixian, domId: 'd2-shuixian', numLabel: shOn ? stops.findIndex(s => s.domId === 'd2-shuixian') + 1 : '', time: '17:00–18:30', isOpt: true, active: shOn }) +
+    renderStopCard({ p: PLACES.huang, domId: 'd2-huang', numLabel: huOn ? stops.findIndex(s => s.domId === 'd2-huang') + 1 : '', time: '17:00–18:30', isOpt: true, active: huOn });
+
+  return `
+    <div class="day-header">
+      <div class="day-header-top">
+        <div>
+          <h2 class="day-title"><span class="day-badge">DAY 2</span>${dt.d2} 海線四草 ➔ 聖母廟 ➔ 安平 ➔ 民權路晚餐</h2>
+          <div class="day-meta">${formatTotalBadge(legs)}<span>路線按鈕已拆至 5 站以內</span></div>
+        </div>
+      </div>
+      ${isWeek ? `<div class="alert-box" style="margin:10px 0 0;">黃燈提示：<strong>1/5（週二）</strong>落在台南小吃與溫體牛常見公休日，請務必逐一覆核 <strong>阿興虱目魚、品牛牛肉湯、水仙宮米糕、黃家鱔魚意麵</strong> 週二營業狀況。</div>` : ''}
+      <div class="route-btns">
+        <a class="btn btn-teal" href="${amRoute}" target="_blank" rel="noopener noreferrer">🚗 上午海線（4 站）↗</a>
+        <a class="btn btn-teal" href="${pmRoute}" target="_blank" rel="noopener noreferrer">🚗 下午安平回煙波（4 站）↗</a>
+        <a class="btn btn-teal" href="${dnRoute}" target="_blank" rel="noopener noreferrer">🚶 晚間民權路步行（${1 + (shOn ? 1 : 0) + (huOn ? 1 : 0)} 站）↗</a>
+      </div>
+    </div>
+    <div class="day-grid">
+      <div class="map-col">${renderRouteMap('d2', 'Day 2 路線移動縮圖', stops, legs)}</div>
+      <div>
+        ${renderLeg('drive', '2.8 km', '10 分鐘', '煙波出發', PLACES.lakeshore, PLACES.axing, 'd2-seg-0')}
+        ${renderStopCard({ p: PLACES.axing, domId: 'd2-axing', numLabel: '2', time: '07:30–08:30' })}
+        ${renderLeg('drive', '9.3 km', '19 分鐘', '往安南四草濕地', PLACES.axing, PLACES.sicao, 'd2-seg-1')}
+        ${renderStopCard({ p: PLACES.sicao, domId: 'd2-sicao', numLabel: '3', time: '09:00–10:15', warnText: '一月海風偏涼，幫爸媽備防風外套與帽子。' })}
+        ${renderLeg('drive', '6.7 km', '14 分鐘', '往土城聖母廟', PLACES.sicao, PLACES.luermen, 'd2-seg-2')}
+        ${renderStopCard({ p: PLACES.luermen, domId: 'd2-luermen', numLabel: '4', time: '10:30–11:30' })}
+        ${renderLeg('drive', '9.9 km', '19 分鐘', '往安南區海佃路', PLACES.luermen, PLACES.pinniu, 'd2-seg-3')}
+        ${renderStopCard({ p: PLACES.pinniu, domId: 'd2-pinniu', numLabel: '5', time: '12:00–13:15' })}
+        ${renderLeg('drive', '7.9 km', '17 分鐘', '往安平古堡', PLACES.pinniu, PLACES.anping_fort, 'd2-seg-4')}
+        ${renderStopCard({ p: PLACES.anping_fort, domId: 'd2-fort', numLabel: '6', time: '13:30–15:00' })}
+        ${renderLeg('drive', '5.0 km', '17 分鐘', '回煙波放車午休', PLACES.anping_fort, PLACES.lakeshore, 'd2-seg-5')}
+        ${renderStopCard({ p: PLACES.lakeshore, domId: 'd2-hotel', numLabel: '7', time: '15:15–16:45 午休' })}
+        ${renderLeg('walk', '1.1 km', '17 分鐘', '或開車 1.2 km / 5 分；兩店緊鄰隔壁', PLACES.lakeshore, PLACES.shuixian, 'd2-seg-6')}
+        ${renderMultiGroup('Day 2 晚餐多選項（兩間隔壁 0 分）', 'd2_dinner', [
+          { val: 'both', label: '兩間隔壁分食' },
+          { val: 'shuixian', label: '只吃 水仙宮米糕' },
+          { val: 'huang', label: '只吃 黃家' }
+        ], d2Cards)}
+        ${renderLeg('walk', '1.1 km', '17 分鐘', '返回煙波休息', PLACES.shuixian, PLACES.lakeshore)}
+      </div>
+    </div>
+  `;
+}
+
+function buildDay3() {
+  const dt = getDates();
+  const isWeek = state.dateMode === 'weekday';
+  const { stops, legs, guoOn, ywOn } = getDay3Data();
+  const r1 = gmapsRouteUrl([PLACES.lakeshore.gm, ...(guoOn ? [PLACES.guo.gm] : []), ...(ywOn ? [PLACES.yiwei.gm] : []), PLACES.chihkan.gm, PLACES.duxiaoyue.gm], 'walking');
+  const r2 = gmapsRouteUrl([PLACES.duxiaoyue.gm, PLACES.tiantan.gm, PLACES.confucius.gm, PLACES.hayashi.gm, ...(state.d3_museum ? [PLACES.artmuseum.gm] : [PLACES.lakeshore.gm])], 'walking');
+  const r3 = gmapsRouteUrl([PLACES.lakeshore.gm, PLACES.yiqi.gm, ...(state.d3_thespring ? [PLACES.thespring.gm] : []), PLACES.lakeshore.gm], 'walking');
+
+  const d3BfCards =
+    renderStopCard({ p: PLACES.guo, domId: 'd3-guo', numLabel: guoOn ? stops.findIndex(s => s.domId === 'd3-guo') + 1 : '', time: '07:45–08:20', isOpt: true, active: guoOn }) +
+    renderStopCard({ p: PLACES.yiwei, domId: 'd3-yiwei', numLabel: ywOn ? stops.findIndex(s => s.domId === 'd3-yiwei') + 1 : '', time: '08:35–09:15', isOpt: true, active: ywOn });
+
+  return `
+    <div class="day-header">
+      <div class="day-header-top">
+        <div>
+          <h2 class="day-title"><span class="day-badge">DAY 3</span>${dt.d3} 中西區全程步行・古蹟小吃・壹柒＋河樂</h2>
+          <div class="day-meta">${formatTotalBadge(legs)}<span>車停煙波免移動</span></div>
+        </div>
+      </div>
+      ${isWeek ? `<div class="alert-box teal" style="margin:10px 0 0;">平日模式提醒：<strong>1/6（週三）</strong>不可與奇美博物館對調（奇美週三休館）；備案 <strong>南美 2 館</strong> 週三一般傍晚閉館、無夜間延長。</div>` : ''}
+      <div class="route-btns">
+        <a class="btn btn-teal" href="${r1}" target="_blank" rel="noopener noreferrer">🚶 上午步行（5 站內）↗</a>
+        <a class="btn btn-teal" href="${r2}" target="_blank" rel="noopener noreferrer">🚶 下午古蹟（5 站內）↗</a>
+        <a class="btn btn-teal" href="${r3}" target="_blank" rel="noopener noreferrer">🚶 晚間用餐散步（${state.d3_thespring ? 4 : 3} 站）↗</a>
+      </div>
+    </div>
+    <div class="day-grid">
+      <div class="map-col">${renderRouteMap('d3', 'Day 3 中西區步行軸線', stops, legs)}</div>
+      <div>
+        ${renderLeg('walk', guoOn ? '400 m' : '950 m', guoOn ? '6 分鐘' : '13 分鐘', '煙波出發', PLACES.lakeshore, guoOn ? PLACES.guo : PLACES.yiwei, 'd3-seg-0')}
+        ${renderMultiGroup('Day 3 早餐多選項（兩店相距 900 m / 13 分）', 'd3_bfast', [
+          { val: 'both', label: '兩間接力分食' },
+          { val: 'guo', label: '只吃 郭家粽' },
+          { val: 'yiwei', label: '只吃 一味品' }
+        ], d3BfCards)}
+        ${renderLeg('walk', ywOn ? '500 m' : '850 m', ywOn ? '8 分鐘' : '12 分鐘', '前往赤崁樓', ywOn ? PLACES.yiwei : PLACES.guo, PLACES.chihkan)}
+        ${renderStopCard({ p: PLACES.chihkan, domId: 'd3-chihkan', numLabel: stops.findIndex(s => s.domId === 'd3-chihkan') + 1, time: '09:30–10:30' })}
+        ${renderLeg('walk', '170 m', '2 分鐘', '過馬路即達', PLACES.chihkan, PLACES.wumiao)}
+        ${renderStopCard({ p: PLACES.wumiao, domId: 'd3-wumiao', numLabel: stops.findIndex(s => s.domId === 'd3-wumiao') + 1, time: '10:35–11:10' })}
+        ${renderLeg('walk', '130 m', '2 分鐘', '民族路二段', PLACES.wumiao, PLACES.duxiaoyue)}
+        ${renderStopCard({ p: PLACES.duxiaoyue, domId: 'd3-du', numLabel: stops.findIndex(s => s.domId === 'd3-du') + 1, time: '11:30–12:30' })}
+        ${renderLeg('walk', '550 m', '9 分鐘', '忠義路巷弄', PLACES.duxiaoyue, PLACES.tiantan)}
+        ${renderStopCard({ p: PLACES.tiantan, domId: 'd3-tiantan', numLabel: stops.findIndex(s => s.domId === 'd3-tiantan') + 1, time: '12:45–13:20' })}
+        ${renderLeg('walk', '600 m', '9 分鐘', '南下南門路', PLACES.tiantan, PLACES.confucius)}
+        ${renderStopCard({ p: PLACES.confucius, domId: 'd3-conf', numLabel: stops.findIndex(s => s.domId === 'd3-conf') + 1, time: '13:35–14:30' })}
+        ${renderLeg('walk', '500 m', '7 分鐘', '往林百貨', PLACES.confucius, PLACES.hayashi)}
+        ${renderStopCard({ p: PLACES.hayashi, domId: 'd3-hayashi', numLabel: stops.findIndex(s => s.domId === 'd3-hayashi') + 1, time: '14:40–15:40' })}
+        <div class="slot-group multi" style="margin-top:8px">
+          <div class="slot-group-head">
+            <div class="slot-group-label">🎯 備案開關：臺南市美術館 2 館</div>
+            <button type="button" class="opt-pill no-print ${state.d3_museum ? 'active' : ''}" onclick="toggleOpt('d3_museum')">${state.d3_museum ? '✓ 已納入路線' : '+ 加入臺南市美術館 2 館'}</button>
+          </div>
+          ${renderStopCard({ p: PLACES.artmuseum, domId: 'd3-museum', numLabel: state.d3_museum ? stops.findIndex(s => s.domId === 'd3-museum') + 1 : '', time: isWeek ? '15:50–16:40（週三傍晚閉館）' : '15:50–16:40', isOpt: true, active: state.d3_museum })}
+        </div>
+        ${renderLeg('walk', state.d3_museum ? '150 m' : '600 m', state.d3_museum ? '2 分鐘' : '8 分鐘', '回煙波休息', state.d3_museum ? PLACES.artmuseum : PLACES.hayashi, PLACES.lakeshore)}
+        ${renderLeg('walk', '1.3 km', '18 分鐘', '亦可改搭計程車約 5 分鐘', PLACES.lakeshore, PLACES.yiqi)}
+        ${renderStopCard({ p: PLACES.yiqi, domId: 'd3-yiqi', numLabel: stops.findIndex(s => s.domId === 'd3-yiqi') + 1, time: '17:45–19:00', warnText: '與 Day 2 黃家連兩晚吃炒鱔魚，建議多搭花枝或腰只。' })}
+        ${renderLeg('walk', '350 m', '5 分鐘', '看體力決定去不去', PLACES.yiqi, PLACES.thespring)}
+        <div class="slot-group multi">
+          <div class="slot-group-head">
+            <div class="slot-group-label">🎯 可選開關：河樂廣場（看體力）</div>
+            <button type="button" class="opt-pill no-print ${state.d3_thespring ? 'active' : ''}" onclick="toggleOpt('d3_thespring')">${state.d3_thespring ? '✓ 已納入路線' : '+ 加入河樂廣場'}</button>
+          </div>
+          ${renderStopCard({ p: PLACES.thespring, domId: 'd3-spring', numLabel: state.d3_thespring ? stops.findIndex(s => s.domId === 'd3-spring') + 1 : '', time: '19:10–19:50', isOpt: true, active: state.d3_thespring })}
+        </div>
+        ${renderLeg('walk', state.d3_thespring ? '1.0 km' : '1.3 km', state.d3_thespring ? '14 分鐘' : '18 分鐘', '散步返回煙波', state.d3_thespring ? PLACES.thespring : PLACES.yiqi, PLACES.lakeshore)}
+      </div>
+    </div>
+  `;
+}
+
+function buildDay4() {
+  const dt = getDates();
+  const isWeek = state.dateMode === 'weekday';
+  const { stops, legs, poOn, muOn, hoOn, pmPlace } = getDay4Data();
+  const rBf = gmapsRouteUrl([PLACES.lakeshore.gm, ...(poOn ? [PLACES.porridge.gm] : []), ...(muOn ? [PLACES.mutton.gm] : [])], 'walking');
+  const rAm = gmapsRouteUrl([PLACES.lakeshore.gm, PLACES.foguangshan.gm, PLACES.yangbaobao.gm], 'driving');
+  const rPm = gmapsRouteUrl([PLACES.yangbaobao.gm, ...(pmPlace ? [pmPlace.gm] : []), PLACES.lakeshore.gm], 'driving');
+  const rDn = gmapsRouteUrl([PLACES.lakeshore.gm, PLACES.dapang.gm], 'driving');
+
+  const d4BfCards =
+    renderStopCard({ p: PLACES.porridge, domId: 'd4-po', numLabel: poOn ? stops.findIndex(s => s.domId === 'd4-po') + 1 : '', time: '07:00–07:35', isOpt: true, active: poOn }) +
+    renderStopCard({ p: PLACES.mutton, domId: 'd4-mu', numLabel: muOn ? stops.findIndex(s => s.domId === 'd4-mu') + 1 : '', time: '07:40–08:15', isOpt: true, active: muOn }) +
+    renderStopCard({ p: PLACES.lakeshore_bf, domId: 'd4-hbf', numLabel: hoOn ? '1' : '', time: '07:15–08:00', isOpt: true, active: hoOn });
+
+  const pmCards =
+    renderStopCard({ p: PLACES.qiaotou, domId: 'd4-pm-qiaotou', numLabel: state.d4_pm === 'qiaotou' ? stops.findIndex(s => s.domId === 'd4-pm-qiaotou') + 1 : '', time: '13:30–14:30', isOpt: true, active: state.d4_pm === 'qiaotou' }) +
+    renderStopCard({ p: PLACES.tendrum, domId: 'd4-pm-tendrum', numLabel: state.d4_pm === 'tendrum' ? stops.findIndex(s => s.domId === 'd4-pm-tendrum') + 1 : '', time: '14:00–16:00', isOpt: true, active: state.d4_pm === 'tendrum' }) +
+    renderStopCard({ p: PLACES.hotel_pm, domId: 'd4-pm-hotel', numLabel: state.d4_pm === 'hotel' ? stops.findIndex(s => s.domId === 'd4-pm-hotel') + 1 : '', time: '14:30 起休息', isOpt: true, active: state.d4_pm === 'hotel' });
+
+  const pmLeg = state.d4_pm === 'qiaotou'
+    ? renderLeg('drive', '5.3 km', '15 分鐘', '往北順路橋頭糖廠', PLACES.yangbaobao, PLACES.qiaotou)
+    : state.d4_pm === 'tendrum'
+      ? renderLeg('drive', '32 km', '40 分鐘', '國道 1 號回仁德（留意體力）', PLACES.yangbaobao, PLACES.tendrum)
+      : renderLeg('drive', '40.1 km', '52 分鐘', '直接北返煙波', PLACES.yangbaobao, PLACES.lakeshore);
+
+  const backLeg = state.d4_pm === 'qiaotou'
+    ? renderLeg('drive', '37 km', '49 分鐘', '國道 1 號返回煙波', PLACES.qiaotou, PLACES.lakeshore)
+    : state.d4_pm === 'tendrum'
+      ? renderLeg('drive', '7.4 km', '21 分鐘', '台 1 線返回煙波', PLACES.tendrum, PLACES.lakeshore)
+      : '';
+
+  return `
+    <div class="day-header">
+      <div class="day-header-top">
+        <div>
+          <h2 class="day-title"><span class="day-badge">DAY 4</span>${dt.d4} 佛光山 ➔ 楊寶寶 ➔ 輕鬆北返 ➔ 大胖豬心</h2>
+          <div class="day-meta">${formatTotalBadge(legs)}</div>
+        </div>
+      </div>
+      ${!isWeek
+        ? `<div class="alert-box red" style="margin:10px 0 0;">賽事提醒：<strong>2027/1/10（日）05:00–12:30</strong> 為高雄馬拉松（終點左營國家體育場），往返楠梓楊寶寶時留意即時導航避開交管。</div>`
+        : `<div class="alert-box teal" style="margin:10px 0 0;">平日版優勢：已完全避開 1/10 高雄馬拉松交管；佛光山週四通常開館。</div>`}
+      <div class="route-btns">
+        ${!hoOn ? `<a class="btn btn-teal" href="${rBf}" target="_blank" rel="noopener noreferrer">🚶 早餐步行 ↗</a>` : ''}
+        <a class="btn btn-teal" href="${rAm}" target="_blank" rel="noopener noreferrer">🚗 佛光山＋楊寶寶（3 站）↗</a>
+        <a class="btn btn-teal" href="${rPm}" target="_blank" rel="noopener noreferrer">🚗 下午北返路線（動態）↗</a>
+        <a class="btn btn-teal" href="${rDn}" target="_blank" rel="noopener noreferrer">🚕 晚間大胖豬心 ↗</a>
+      </div>
+    </div>
+    <div class="day-grid">
+      <div class="map-col">${renderRouteMap('d4', 'Day 4 路線移動縮圖', stops, legs)}</div>
+      <div>
+        ${renderMultiGroup('Day 4 早餐選項（鹹粥→羊肉湯 250 m / 4 分）', 'd4_bfast', [
+          { val: 'both', label: '鹹粥＋羊肉湯' },
+          { val: 'porridge', label: '只吃 鹹粥' },
+          { val: 'mutton', label: '只吃 羊肉湯' },
+          { val: 'hotel', label: '改吃 煙波早餐' }
+        ], d4BfCards)}
+        ${renderLeg('drive', '59.7 km', '55 分鐘', '台 86 線＋國道 3 號', PLACES.lakeshore, PLACES.foguangshan)}
+        ${renderStopCard({ p: PLACES.foguangshan, domId: 'd4-fg', numLabel: stops.findIndex(s => s.domId === 'd4-fg') + 1, time: '09:15–11:15' })}
+        ${renderLeg('drive', '32.6 km', '31 分鐘', '國道 10 號西行楠梓', PLACES.foguangshan, PLACES.yangbaobao)}
+        ${renderStopCard({ p: PLACES.yangbaobao, domId: 'd4-yb', numLabel: stops.findIndex(s => s.domId === 'd4-yb') + 1, time: '11:50–13:15' })}
+        ${pmLeg}
+        ${renderMultiGroup('Day 4 下午 3 選 1 北返', 'd4_pm', [
+          { val: 'qiaotou', label: '橋頭糖廠（推薦）' },
+          { val: 'tendrum', label: '十鼓文創園區' },
+          { val: 'hotel', label: '直接回煙波休息' }
+        ], pmCards)}
+        ${backLeg}
+        ${renderLeg('taxi', '1.3 km', '6 分鐘', '計程車／開車（步行 1.2 km / 18 分）', PLACES.lakeshore, PLACES.dapang)}
+        ${renderStopCard({ p: PLACES.dapang, domId: 'd4-dp', numLabel: stops.findIndex(s => s.domId === 'd4-dp') + 1, time: '18:00–19:15' })}
+        ${renderLeg('taxi', '1.3 km', '6 分鐘', '返回煙波休息', PLACES.dapang, PLACES.lakeshore)}
+      </div>
+    </div>
+  `;
+}
+
+function buildDay5() {
+  const dt = getDates();
+  const { stops, legs, shOn, mkOn, isSwapAyu, lunchPlace } = getDay5Data();
+  const rBf = gmapsRouteUrl([PLACES.lakeshore.gm, PLACES.shrimp_rice.gm], 'walking');
+  const rEnd = gmapsRouteUrl([PLACES.lakeshore.gm, lunchPlace.gm, PLACES.hsr_tn.gm], 'driving');
+
+  const d5BfCards =
+    renderStopCard({ p: PLACES.shrimp_rice, domId: 'd5-sr', numLabel: shOn ? '2' : '', time: '08:00–09:00', isOpt: true, active: shOn }) +
+    renderStopCard({ p: PLACES.lakeshore_bf, domId: 'd5-hbf', numLabel: !shOn ? '1' : '', time: '08:00–09:00', isOpt: true, active: !shOn });
+
+  const d5AmCards =
+    renderStopCard({ p: PLACES.rest_am, domId: 'd5-rest', numLabel: !mkOn ? '—' : '', time: '09:15–10:30', isOpt: true, active: !mkOn }) +
+    renderStopCard({ p: PLACES.market, domId: 'd5-mk', numLabel: mkOn ? stops.findIndex(s => s.domId === 'd5-mk') + 1 : '', time: '09:15–10:00', isOpt: true, active: mkOn });
+
+  return `
+    <div class="day-header">
+      <div class="day-header-top">
+        <div>
+          <h2 class="day-title"><span class="day-badge">DAY 5</span>${dt.d5} 矮仔成 ➔ 慢退房 ➔ ${isSwapAyu ? '阿裕牛肉' : 'A SHA 三井店'} ➔ 15:00 高鐵</h2>
+          <div class="day-meta">${formatTotalBadge(legs)}</div>
+        </div>
+      </div>
+      ${isSwapAyu
+        ? `<div class="alert-box teal" style="margin:10px 0 0;">自動對調提示：因 1/4（一）Day 1 已排吃 <strong>A SHA 三井店</strong>，本日週五午餐已自動切換為 <strong>阿裕牛肉涮涮鍋（崑崙店）</strong>！無法訂位，建議 <strong>10:50–11:00 前到場</strong>，吃完開車往高鐵約 9–10 分鐘。</div>`
+        : ''}
+      <div class="route-btns">
+        ${shOn ? `<a class="btn btn-teal" href="${rBf}" target="_blank" rel="noopener noreferrer">🚶 早餐步行（矮仔成）↗</a>` : ''}
+        <a class="btn btn-teal" href="${rEnd}" target="_blank" rel="noopener noreferrer">🚗 退房前往午餐＆高鐵站（3 站）↗</a>
+      </div>
+    </div>
+    <div class="day-grid">
+      <div class="map-col">${renderRouteMap('d5', 'Day 5 路線移動縮圖', stops, legs)}</div>
+      <div>
+        ${shOn ? renderLeg('walk', '600 m', '8 分鐘', '煙波步行往海安路一段', PLACES.lakeshore, PLACES.shrimp_rice, 'd5-seg-0') : ''}
+        ${renderMultiGroup('Day 5 早餐選項', 'd5_bfast', [
+          { val: 'shrimp', label: '矮仔成蝦仁飯' },
+          { val: 'hotel', label: '改吃 煙波早餐' }
+        ], d5BfCards)}
+        ${renderMultiGroup('退房前選項（11:00 前退房）', 'd5_am', [
+          { val: 'rest', label: '慢退房留白（預設）' },
+          { val: 'market', label: '順逛水仙宮市場' }
+        ], d5AmCards)}
+        ${isSwapAyu
+          ? renderLeg('drive', '14.5 km', '約 22 分鐘', '往仁德區阿裕崑崙店', PLACES.lakeshore, PLACES.ayu)
+          : renderLeg('drive', '18.4 km', '28 分鐘', '台 86 線往歸仁三井 Outlet', PLACES.lakeshore, PLACES.asha)}
+        ${renderStopCard({
+          p: lunchPlace, domId: 'd5-lunch', numLabel: stops.findIndex(s => s.domId === 'd5-lunch') + 1,
+          time: isSwapAyu ? '10:50–12:30' : '11:30–13:15',
+          warnText: isSwapAyu
+            ? '週五無法訂位，建議 10:50–11:00 到場以免影響 15:00 高鐵。'
+            : '建議訂位 06-303-3288（低消 NT$600＋10%），預留紅蟳米糕。'
+        })}
+        ${isSwapAyu
+          ? renderLeg('drive', '5.3 km', '約 9–10 分鐘', '前往高鐵台南站還車搭 15:00 班次', PLACES.ayu, PLACES.hsr_tn)
+          : renderLeg('walk', '站前廣場', '約 5–8 分鐘', '穿過站前廣場即達（道路繞行導航約 1.5 km）', PLACES.asha, PLACES.hsr_tn)}
+        ${renderStopCard({ p: PLACES.hsr_tn, domId: 'd5-hsr', numLabel: stops.findIndex(s => s.domId === 'd5-hsr') + 1, time: '15:00 高鐵北返' })}
+      </div>
+    </div>
+  `;
+}
+
+/* ==================== 總覽頁 ==================== */
+function buildOverview() {
+  const dt = getDates();
+  const isWeek = state.dateMode === 'weekday';
+  const d1 = getDay1Data(), d2 = getDay2Data(), d3 = getDay3Data(), d4 = getDay4Data(), d5 = getDay5Data();
+  const d1Din = state.d1_dinner === 'both' ? '蔡三毛 ＋ 阿文米粿' : state.d1_dinner === 'cai' ? '蔡三毛' : '阿文米粿';
+  const d2Din = state.d2_dinner === 'both' ? '水仙宮米糕 ＋ 黃家' : state.d2_dinner === 'shuixian' ? '水仙宮米糕' : '黃家';
+  const d3Bf = state.d3_bfast === 'both' ? '郭家粽 ＋ 一味品' : state.d3_bfast === 'guo' ? '郭家粽' : '一味品';
+  const d4Bf = state.d4_bfast === 'both' ? '鹹粥 ＋ 羊肉湯' : state.d4_bfast === 'porridge' ? '鹹粥' : state.d4_bfast === 'mutton' ? '羊肉湯' : '煙波早餐';
+  const d4Pm = state.d4_pm === 'qiaotou' ? '橋頭糖廠' : state.d4_pm === 'tendrum' ? '十鼓文創園區' : '直接回煙波';
+  const d5Bf = state.d5_bfast === 'shrimp' ? '矮仔成蝦仁飯' : '煙波早餐';
+
+  return `
+    <div class="hero ${isWeek ? 'weekday-theme' : ''}">
+      <h2>${dt.range} 台南・高雄五天四夜家庭旅遊</h2>
+      <p>${isWeek ? '平日版（全避開高雄馬拉松｜Day 1 與 Day 5 自動支援 A SHA / 阿裕對調）' : '原定版（四晚連住煙波台南館・含早不吃｜1/10 留意高雄馬拉松）'}</p>
+      <div class="chips">
+        <span class="chip">🏨 四晚連住煙波大飯店台南館</span>
+        <span class="chip">🚗 高鐵台南站直接取車與還車</span>
+        <span class="chip">🏁 Day 5 搭乘 15:00 高鐵北返</span>
+        <span class="chip">🗺️ 路線縮圖含交通膠囊＋時間</span>
+      </div>
+    </div>
+
+    ${isWeek
+      ? `<div class="alert-box"><strong>平日模式提醒（1/4–1/8）：</strong>① 已移除 1/10 高雄馬拉松提醒；② Day 1 遇週一「阿裕牛肉」公休，預設對調為「A SHA 三井店」，Day 5（週五）自動改吃阿裕；③ 1/4–1/5 台南小吃公休風險較高，出發前請逐一覆核。</div>`
+      : `<div class="alert-box red"><strong>原定模式提醒（1/7–1/11）：</strong>① Day 4（1/10 週日）上午 05:00–12:30 遇 <strong>2027 高雄馬拉松</strong>（終點左營），前往楊寶寶時請看即時導航避開交管；② Day 5（1/11 週一）A SHA 午間請提前訂位。</div>`}
+
+    <div class="card">
+      <h3>📅 五天四夜總覽表（點天數可直接跳轉）</h3>
+      <div class="table-wrap">
+        <table class="overview">
+          <thead>
+            <tr>
+              <th>天數／日期</th><th>動態交通總計</th><th>早餐</th><th>午餐</th><th>下午／備案</th><th>晚餐／晚間</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="day-jump" onclick="goTab('day1')">Day 1</span><br><span class="muted">${dt.d1}</span> ${isWeek ? '<span class="status-dot sd-warn">週一</span>' : '<span class="status-dot sd-ok">順</span>'}</td>
+              <td><b>${formatTotalPlain(d1.legs)}</b></td>
+              <td>高鐵自理</td>
+              <td><b>${d1.lPlace.name.replace(/（.*?）|\|.*$/g, '')}</b></td>
+              <td>奇美博物館 ➔ 入住煙波</td>
+              <td><b>${d1Din}</b></td>
+            </tr>
+            <tr>
+              <td><span class="day-jump" onclick="goTab('day2')">Day 2</span><br><span class="muted">${dt.d2}</span> ${isWeek ? '<span class="status-dot sd-warn">覆核</span>' : '<span class="status-dot sd-ok">順</span>'}</td>
+              <td><b>${formatTotalPlain(d2.legs)}</b></td>
+              <td>阿興虱目魚</td>
+              <td>品牛牛肉湯</td>
+              <td>安平古堡 ➔ 午休</td>
+              <td><b>${d2Din}</b></td>
+            </tr>
+            <tr>
+              <td><span class="day-jump" onclick="goTab('day3')">Day 3</span><br><span class="muted">${dt.d3}</span> <span class="status-dot sd-ok">${isWeek ? '週三' : '順'}</span></td>
+              <td><b>${formatTotalPlain(d3.legs)}</b></td>
+              <td><b>${d3Bf}</b></td>
+              <td>度小月赤崁店</td>
+              <td>天壇 ➔ 孔廟 ➔ 林百貨<br><span class="muted">${state.d3_museum ? '✓ 南美2館' : '備案：南美2館'}</span></td>
+              <td>壹柒炒鱔魚<br><span class="muted">${state.d3_thespring ? '➔ 河樂廣場' : '（略過河樂）'}</span></td>
+            </tr>
+            <tr>
+              <td><span class="day-jump" onclick="goTab('day4')">Day 4</span><br><span class="muted">${dt.d4}</span> ${isWeek ? '<span class="status-dot sd-ok">無賽事</span>' : '<span class="status-dot sd-red">馬拉松</span>'}</td>
+              <td><b>${formatTotalPlain(d4.legs)}</b></td>
+              <td><b>${d4Bf}</b></td>
+              <td>楊寶寶旗艦店</td>
+              <td><b>${d4Pm}</b> ➔ 回煙波</td>
+              <td>大胖豬心</td>
+            </tr>
+            <tr>
+              <td><span class="day-jump" onclick="goTab('day5')">Day 5</span><br><span class="muted">${dt.d5}</span> <span class="status-dot sd-ok">15:00高鐵</span></td>
+              <td><b>${formatTotalPlain(d5.legs)}</b></td>
+              <td><b>${d5Bf}</b></td>
+              <td><b>${d5.lunchPlace.name.replace(/（.*?）|\|.*$/g, '')}</b></td>
+              <td>${d5.isSwapAyu ? '飯後開車往高鐵' : '三井散步 ➔ 站前高鐵'}</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+/* ==================== 行前檢核＆取車頁 ==================== */
+const CHECK_ITEMS = [
+  { id: 'c1', text: '【寄送備用鑰匙】提前寄給哥哥（7-11 交貨便／郵局便利袋／黑貓），並實測鑰匙遙控電量' },
+  { id: 'c2', text: '【高鐵停車方案】決定停嘟嘟房（跨兩日上限高）或周邊公有場（停七），確認 eTag 自動代扣' },
+  { id: 'c3', text: '【A Sha 電話訂位】06-303-3288 訂位午間並預留紅蟳米糕（確認低消 NT$600＋10%）' },
+  { id: 'c4', text: '【各店公休覆核】出發前點圖片上 Google Maps 確認各店當週公休與營業時間' },
+  { id: 'c5', text: '【防風外套與帽子】Day 2 海線（四草、聖母廟）與 Day 3 晚間河樂廣場風大偏涼' },
+  { id: 'c6', text: '【行照與油量】確認行照放手套箱、油量先加好，車內備常溫水與濕紙巾' },
+  { id: 'c7', text: '【現金零錢準備】劉家莊牛肉爐與部分傳統早點僅收現金，預先準備百元鈔與零錢' }
+];
+
+function buildChecklist() {
+  return `
+    <div class="alert-box red">
+      <strong>公開網頁安全提醒：</strong>若使用 Netlify Drop 等免費託管產生分享網址，<strong>請勿將確切車牌、停車場格位照片、置物櫃取物密碼、住宿訂單編號或個人電話寫進本頁備忘錄</strong>，敏感資訊請另行私訊給哥哥。
+    </div>
+    <div class="card">
+      <h3>✅ 行前檢核清單（自動儲存於 localStorage: tk_trip_2027_v9）</h3>
+      <ul class="check-list">
+        ${CHECK_ITEMS.map(item => `
+          <li class="${state.checks[item.id] ? 'done' : ''}">
+            <input type="checkbox" id="chk_${item.id}" ${state.checks[item.id] ? 'checked' : ''} onchange="toggleCheck('${item.id}')">
+            <label for="chk_${item.id}">${item.text}</label>
+          </li>`).join('')}
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🗝️ 鑰匙交接備忘（2019 Toyota Corolla Altis Hybrid）</h3>
+      <ul style="margin:0; padding-left:18px; font-size:13.5px;">
+        <li><strong>首選：提前寄備用鑰匙給哥哥</strong> — 用氣泡紙包好寄出，自己保留主鑰匙。</li>
+        <li><strong>備案：高鐵台南站 1F 智慧置物櫃</strong> — 閘門外（星巴克旁、旅客服務台旁），依近期資料每小時約 NT$20、隔夜偏貴。</li>
+        <li><strong>不建議車底磁吸盒</strong> — 智慧感應鑰匙靠近車門可能被拉開解鎖且持續耗電；不得已須先切換 <strong>Toyota 省電模式</strong>（按住 LOCK 連按兩下 UNLOCK，確認指示燈閃爍關閉感應），鎖車後實測拉門把確認。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>📝 兄弟討論自由備忘錄</h3>
+      <textarea class="memo" placeholder="記錄需要再討論的事項..." oninput="updateMemo(this.value)">${state.memo || ''}</textarea>
+      <div class="no-print" style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-teal" onclick="copySummary()">一鍵複製討論摘要貼到 LINE</button>
+        <button type="button" class="btn" onclick="openResetBar()">重設設定</button>
+      </div>
+      <div id="resetConfirmBar" class="reset-confirm-bar no-print">
+        <span>確定要重設所有選項、勾選與備忘錄嗎？</span>
+        <button type="button" class="btn btn-sm btn-primary" onclick="doResetAll()">確定重設</button>
+        <button type="button" class="btn btn-sm" onclick="closeResetBar()">取消</button>
+      </div>
+    </div>
+  `;
+}
+
+/* ==================== 控制與事件 ==================== */
+function setDateMode(mode) {
+  state.dateMode = mode;
+  if (mode === 'weekday' && state.d1_lunch === 'ayu') {
+    state.d1_lunch = 'asha'; // 平日版預設自動對調
+  } else if (mode === 'orig' && state.d1_lunch === 'asha') {
+    state.d1_lunch = 'ayu';
+  }
+  saveState();
+  renderAll();
+  showToast(mode === 'weekday' ? '已切換為 1/4–1/8 平日版（Day 1/5 已自動對調）' : '已切換為 1/7–1/11 原定版');
+}
+
+function setOpt(key, val) { state[key] = val; saveState(); renderAll(); }
+function toggleOpt(key) { state[key] = !state[key]; saveState(); renderAll(); }
+function toggleCheck(id) { state.checks[id] = !state.checks[id]; saveState(); renderAll(); }
+function updateMemo(val) { state.memo = val; saveState(); }
+function openResetBar() { document.getElementById('resetConfirmBar')?.classList.add('open'); }
+function closeResetBar() { document.getElementById('resetConfirmBar')?.classList.remove('open'); }
+function doResetAll() {
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+  renderAll();
+  showToast('已重設全部設定');
+}
+
+function uploadImg(id, input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = new Image();
+    img.onload = () => {
+      const maxW = 480;
+      const ratio = Math.min(1, maxW / img.width);
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width * ratio);
+      canvas.height = Math.round(img.height * ratio);
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      state.customImgs[id] = canvas.toDataURL('image/jpeg', 0.76);
+      saveState(); renderAll(); showToast('已更新並壓縮儲存照片');
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+function resetImg(id) { delete state.customImgs[id]; saveState(); renderAll(); showToast('已還原插畫底圖'); }
+
+function copySummary() {
+  const dt = getDates();
+  const d1 = getDay1Data(), d2 = getDay2Data(), d3 = getDay3Data(), d4 = getDay4Data(), d5 = getDay5Data();
+  const d1Din = state.d1_dinner === 'both' ? '蔡三毛＋阿文米粿' : state.d1_dinner === 'cai' ? '蔡三毛' : '阿文米粿';
+  const d2Din = state.d2_dinner === 'both' ? '水仙宮米糕＋黃家' : state.d2_dinner === 'shuixian' ? '水仙宮米糕' : '黃家';
+  const d3Bf = state.d3_bfast === 'both' ? '郭家粽＋一味品' : state.d3_bfast === 'guo' ? '郭家粽' : '一味品';
+  const d4Bf = state.d4_bfast === 'both' ? '無名鹹粥＋無名羊肉湯' : state.d4_bfast === 'porridge' ? '無名鹹粥' : state.d4_bfast === 'mutton' ? '無名羊肉湯' : '煙波早餐';
+  const d4Pm = state.d4_pm === 'qiaotou' ? '橋頭糖廠' : state.d4_pm === 'tendrum' ? '十鼓文創園區' : '直接回煙波休息';
+  const d5Bf = state.d5_bfast === 'shrimp' ? '矮仔成蝦仁飯' : '煙波早餐';
+
+  const lines = [
+    `【${dt.range} 台南・高雄五天四夜家庭旅遊 v9】`,
+    '住宿：四晚連住煙波大飯店台南館（含早餐但不吃）｜高鐵台南站直接取車',
+    '',
+    `Day 1（${dt.d1}）${formatTotalPlain(d1.legs)}：高鐵取車 ➔ ${d1.lPlace.name} ➔ 奇美 ➔ 煙波 ➔ ${d1Din}`,
+    `Day 2（${dt.d2}）${formatTotalPlain(d2.legs)}：阿興 ➔ 四草 ➔ 聖母廟 ➔ 品牛 ➔ 安平 ➔ 休息 ➔ ${d2Din}`,
+    `Day 3（${dt.d3}）${formatTotalPlain(d3.legs)}：${d3Bf} ➔ 赤崁 ➔ 武廟 ➔ 度小月 ➔ 天壇 ➔ 孔廟 ➔ 林百貨${state.d3_museum ? ' ➔ 南美2館' : ''} ➔ 休息 ➔ 壹柒${state.d3_thespring ? ' ➔ 河樂' : ''}`,
+    `Day 4（${dt.d4}）${formatTotalPlain(d4.legs)}：${d4Bf} ➔ 佛光山 ➔ 楊寶寶 ➔ ${d4Pm} ➔ 煙波 ➔ 大胖豬心`,
+    `Day 5（${dt.d5}）${formatTotalPlain(d5.legs)}：${d5Bf} ➔ ${state.d5_am === 'market' ? '水仙宮市場 ➔ ' : '慢退房 ➔ '}${d5.lunchPlace.name} ➔ 15:00 高鐵`,
+    '',
+    '備註：' + (state.memo && state.memo.trim() ? state.memo.trim() : '（無）')
+  ];
+  copyText(lines.join('\n'), '已複製討論摘要！可直接貼到 LINE');
+}
+
+const TABS = [
+  { id: 'overview', label: '總覽' },
+  { id: 'day1', label: 'Day 1' },
+  { id: 'day2', label: 'Day 2' },
+  { id: 'day3', label: 'Day 3' },
+  { id: 'day4', label: 'Day 4' },
+  { id: 'day5', label: 'Day 5' },
+  { id: 'check', label: '行前檢核＆取車' }
+];
+
+function goTab(id) {
+  state.activeTab = id;
+  saveState();
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderAll() {
+  document.getElementById('modeOrigBtn').classList.toggle('active', state.dateMode === 'orig');
+  document.getElementById('modeWeekBtn').classList.toggle('active', state.dateMode === 'weekday');
+
+  const dt = getDates();
+  document.getElementById('tabs').innerHTML = TABS.map(t => {
+    const extra = t.id === 'day1' ? ` (${dt.d1.split('（')[0]})`
+      : t.id === 'day2' ? ` (${dt.d2.split('（')[0]})`
+      : t.id === 'day3' ? ` (${dt.d3.split('（')[0]})`
+      : t.id === 'day4' ? ` (${dt.d4.split('（')[0]})`
+      : t.id === 'day5' ? ` (${dt.d5.split('（')[0]})` : '';
+    return `<button type="button" class="tab ${state.activeTab === t.id ? 'active' : ''}" onclick="goTab('${t.id}')">${t.label}${extra}</button>`;
+  }).join('');
+
+  document.getElementById('app').innerHTML = `
+    <section class="panel ${state.activeTab === 'overview' ? 'active' : ''}">${buildOverview()}</section>
+    <section class="panel ${state.activeTab === 'day1' ? 'active' : ''}">${buildDay1()}</section>
+    <section class="panel ${state.activeTab === 'day2' ? 'active' : ''}">${buildDay2()}</section>
+    <section class="panel ${state.activeTab === 'day3' ? 'active' : ''}">${buildDay3()}</section>
+    <section class="panel ${state.activeTab === 'day4' ? 'active' : ''}">${buildDay4()}</section>
+    <section class="panel ${state.activeTab === 'day5' ? 'active' : ''}">${buildDay5()}</section>
+    <section class="panel ${state.activeTab === 'check' ? 'active' : ''}">${buildChecklist()}</section>
+  `;
+}
+
+document.addEventListener('keydown', e => {
+  if (['INPUT', 'TEXTAREA'].includes(document.activeElement && document.activeElement.tagName)) return;
+  const idx = TABS.findIndex(t => t.id === state.activeTab);
+  if (e.key === 'ArrowRight' && idx < TABS.length - 1) goTab(TABS[idx + 1].id);
+  if (e.key === 'ArrowLeft' && idx > 0) goTab(TABS[idx - 1].id);
+});
+
+renderAll();
+</script>
+</body>
+</html>
